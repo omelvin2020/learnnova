@@ -432,6 +432,17 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
  </div>
  <p class="feature-note">These tools calculate standard textbook relationships. They do not replace showing working or checking units.</p>
 </section>
+<section class="feature-section" id="novaNewTools20261129">
+ <div class="sectionhead"><div><h2>🧭 Five New Maths &amp; Science Explorers</h2><p>Interactive helpers for equations, graphs, statistics, geometry and percentage reasoning.</p></div></div>
+ <div class="tools-grid">
+  <article class="tool-card"><h3>📈 Quadratic Equation Explorer</h3><p>Solve ax² + bx + c = 0 and inspect the discriminant.</p><label for="novaQuadA">Coefficient a</label><input id="novaQuadA" type="number" step="any" value="1"><label for="novaQuadB">Coefficient b</label><input id="novaQuadB" type="number" step="any" value="-5"><label for="novaQuadC">Coefficient c</label><input id="novaQuadC" type="number" step="any" value="6"><button type="button" onclick="calculateNovaQuadratic()">Solve equation</button><p id="novaQuadOut" class="tool-result" role="status" aria-live="polite">Enter coefficients to find the real roots.</p></article>
+  <article class="tool-card"><h3>📉 Gradient Between Two Points</h3><p>Find the gradient of the straight line through two coordinate points.</p><label for="novaGradX1">First point — x₁</label><input id="novaGradX1" type="number" step="any" placeholder="e.g. 1"><label for="novaGradY1">First point — y₁</label><input id="novaGradY1" type="number" step="any" placeholder="e.g. 2"><label for="novaGradX2">Second point — x₂</label><input id="novaGradX2" type="number" step="any" placeholder="e.g. 4"><label for="novaGradY2">Second point — y₂</label><input id="novaGradY2" type="number" step="any" placeholder="e.g. 8"><button type="button" onclick="calculateNovaGradient()">Calculate gradient</button><p id="novaGradOut" class="tool-result" role="status" aria-live="polite">Enter both coordinate points.</p></article>
+  <article class="tool-card"><h3>📊 Quartile &amp; IQR Explorer</h3><p>Sort a data set and calculate Q1, the median, Q3 and the interquartile range using the median-of-halves method.</p><label for="novaQuartileValues">Data values (comma-separated)</label><input id="novaQuartileValues" type="text" maxlength="300" placeholder="e.g. 4, 7, 8, 10, 12, 15, 18"><button type="button" onclick="calculateNovaQuartiles()">Calculate quartiles</button><p id="novaQuartileOut" class="tool-result" role="status" aria-live="polite">Enter at least four numerical values.</p></article>
+  <article class="tool-card"><h3>📦 Cuboid Surface Area Calculator</h3><p>Calculate the total area of all six faces of a cuboid: 2(lw + lh + wh).</p><label for="novaSurfaceLength">Length</label><input id="novaSurfaceLength" type="number" min="0" step="any" placeholder="e.g. 8"><label for="novaSurfaceWidth">Width</label><input id="novaSurfaceWidth" type="number" min="0" step="any" placeholder="e.g. 3"><label for="novaSurfaceHeight">Height</label><input id="novaSurfaceHeight" type="number" min="0" step="any" placeholder="e.g. 2"><label for="novaSurfaceUnit">Length unit</label><select id="novaSurfaceUnit"><option value="cm">cm</option><option value="m">m</option><option value="mm">mm</option></select><button type="button" onclick="calculateNovaCuboidSurface()">Calculate surface area</button><p id="novaSurfaceOut" class="tool-result" role="status" aria-live="polite">Enter three positive dimensions.</p></article>
+  <article class="tool-card"><h3>🔄 Percentage Change Explorer</h3><p>Compare an original value with a new value and calculate the percentage increase or decrease.</p><label for="novaPercentOld">Original value</label><input id="novaPercentOld" type="number" step="any" placeholder="e.g. 80"><label for="novaPercentNew">New value</label><input id="novaPercentNew" type="number" step="any" placeholder="e.g. 92"><button type="button" onclick="calculateNovaPercentChange()">Calculate change</button><p id="novaPercentChangeOut" class="tool-result" role="status" aria-live="polite">Enter the original and new values.</p></article>
+ </div>
+ <p class="feature-note">These tools show the method and units where relevant. Check the assumptions and include your working in written answers.</p>
+</section>
 </section>
 
 <section id="environmentView" class="hidden">
@@ -508,6 +519,12 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
   <article class="entertainment-card"><div class="feature-icon">🧪</div><h3>Materials Mystery Lab</h3><p>Use clues about transparency, absorbency, magnets and waterproof materials.</p><div id="freshGameOutput-materials" class="mini-game-panel" role="status" aria-live="polite">Press Start to inspect the materials.</div><button type="button" onclick="startFreshGame('materials')">Start / restart</button></article>
   <article class="entertainment-card"><div class="feature-icon">🥁</div><h3>Rhythm Pattern Studio</h3><p>Spot repeating beats, number patterns and simple rhythm groupings.</p><div id="freshGameOutput-rhythm" class="mini-game-panel" role="status" aria-live="polite">Press Start to hear the pattern in your head.</div><button type="button" onclick="startFreshGame('rhythm')">Start / restart</button></article>
   <article class="entertainment-card"><div class="feature-icon">✉️</div><h3>Message Makers Challenge</h3><p>Choose clear messages, useful signs and suitable ways to share information.</p><div id="freshGameOutput-messages" class="mini-game-panel" role="status" aria-live="polite">Press Start to deliver the first message.</div><button type="button" onclick="startFreshGame('messages')">Start / restart</button></article>
+
+  <article class="entertainment-card"><div class="feature-icon">⚡</div><h3>Energy Transfer Trail</h3><p>Trace how energy changes form in familiar devices, moving objects and natural systems.</p><div id="freshGameOutput-energy" class="mini-game-panel" role="status" aria-live="polite">Press Start to trace the energy pathway.</div><button type="button" onclick="startFreshGame('energy')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🕸️</div><h3>Food Web Balance</h3><p>Investigate producers, consumers and how a change in one population can affect a food web.</p><div id="freshGameOutput-foodweb" class="mini-game-panel" role="status" aria-live="polite">Press Start to inspect the ecosystem.</div><button type="button" onclick="startFreshGame('foodweb')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🎯</div><h3>Probability Puzzle Lab</h3><p>Compare possible outcomes and reason about simple chances using spinners, counters and dice.</p><div id="freshGameOutput-probability" class="mini-game-panel" role="status" aria-live="polite">Press Start to test your chance reasoning.</div><button type="button" onclick="startFreshGame('probability')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">📰</div><h3>Media Evidence Mission</h3><p>Check claims, distinguish facts from opinions and decide what evidence is worth trusting.</p><div id="freshGameOutput-media" class="mini-game-panel" role="status" aria-live="polite">Press Start to examine the first claim.</div><button type="button" onclick="startFreshGame('media')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🧰</div><h3>Design Thinking Sprint</h3><p>Choose sensible design steps, test prototypes and balance practical constraints.</p><div id="freshGameOutput-design" class="mini-game-panel" role="status" aria-live="polite">Press Start to open the design brief.</div><button type="button" onclick="startFreshGame('design')">Start / restart</button></article>
 
  </div>
  <button class="secondary" onclick="goHome()">← Back to Home</button>
@@ -1458,7 +1475,7 @@ function saveProgress(subject,paper,score){let p=getProgress();p[progressId(subj
 function updateStats(){
  const p=getProgress();
  const done=Object.keys(p).filter(k=>activeGrade===7?!k.startsWith("Grade 1-")&&!k.startsWith("Grade 2-")&&!k.startsWith("Grade 3-")&&!k.startsWith("Grade 4-")&&!k.startsWith("Grade 5-"):k.startsWith("Grade "+activeGrade+"-")).length;
- const required=paperQuestionLimit(activeGrade);const available=subjects.reduce((sum,subject)=>sum+(questionBankForSubject(subject,activeGrade).length>=required?PAPER_COUNT:0),0);
+ const required=paperQuestionLimit(activeGrade);const available=subjects.reduce((sum,subject)=>sum+availablePaperCount(questionBankForSubject(subject,activeGrade),required),0);
  $("completedStat").textContent=done;
  const st=$("subjectTotal"),pt=$("paperTotal");
  if(st)st.textContent=subjects.length+" Grade "+activeGrade+" subjects";
@@ -1550,7 +1567,7 @@ function revealChallenge(){const answer=$("challengeButton").dataset.answer;if(!
 function subjectCard(s){
  const p=getProgress(),ready=Array.isArray(s.data)&&s.data.length>0;
  const bankCount=ready?questionBankForSubject(s,activeGrade).length:0;
- const available=bankCount>=paperQuestionLimit(activeGrade)?PAPER_COUNT:0;
+ const available=Math.min(PAPER_COUNT,Math.floor(bankCount/paperQuestionLimit(activeGrade)));
  const done=available?Array.from({length:available},(_,i)=>i+1).filter(n=>p[progressId(s.name,n)]).length:0;
  const si=s.medium==="Sinhala";
  const availability=si?available+" / "+PAPER_COUNT+" පුහුණු පත්‍ර ලබාගත හැක":available+" of "+PAPER_COUNT+" practice papers available";
@@ -1574,14 +1591,14 @@ function openSubject(name){
   $("paperGrid").innerHTML='<div class="daily-banner"><div class="daily-icon">📘</div><div><strong>'+paperText("More questions coming soon","ප්‍රශ්න ඉක්මනින් එක් කෙරේ")+'</strong><span>'+paperText("Choose another subject with available questions.","ප්‍රශ්න ඇති වෙනත් විෂයක් තෝරන්න.")+'</span></div></div>';
   return;
  }
- $("paperInfoText").textContent=paperText("Choose a term and start an original Sri Lankan exam-style practice paper. Questions are newly written for practice, based on the available subject question bank. Answers are marked automatically and explanations are shown after submission. Each paper contains 35 distinct questions for Grades 5–13. Different papers may share questions from the same bank, but a question never repeats within one paper. A paper is unavailable when the bank has fewer than 35 distinct questions.","වාරය තෝරා පවතින විෂය ප්‍රශ්න බැංකුවෙන් සකස් කළ මුල් පුහුණු පත්‍රයක් ආරම්භ කරන්න. පිළිතුරු ස්වයංක්‍රීයව ලකුණු කර පැහැදිලි කිරීම් පෙන්වයි. 5–13 ශ්‍රේණිවල සෑම පත්‍රයකම වෙනස් ප්‍රශ්න 35ක් ඇත. වෙනත් පත්‍රවල එම ප්‍රශ්න නැවත භාවිත කළ හැකි නමුත් එකම පත්‍රය තුළ ප්‍රශ්නයක් නැවත නොපෙන්වයි. ප්‍රශ්න 35කට අඩු විෂය බැංකුවකින් පත්‍රයක් ආරම්භ කළ නොහැක.");
+ $("paperInfoText").textContent=paperText("Choose a term and start an original exam-style practice paper. Answers are marked automatically and explanations are shown after submission. Each numbered paper contains 35 distinct questions from its own non-overlapping section of the deduplicated subject bank. A numbered paper is available only when 35 unused questions remain. The final test is a separate randomised mix.","වාරය තෝරා විෂය ප්‍රශ්න බැංකුවෙන් සකස් කළ මුල් පුහුණු පත්‍රයක් ආරම්භ කරන්න. පිළිතුරු ස්වයංක්‍රීයව ලකුණු කර පැහැදිලි කිරීම් පෙන්වයි. සෑම අංකිත පත්‍රයකම ප්‍රශ්න 35ක් ඇති අතර, එක් පත්‍රයකට වෙන් කළ ප්‍රශ්න වෙනත් අංකිත පත්‍රයක නැවත භාවිත නොවේ. තවත් පත්‍රයක් ලබාගත හැක්කේ භාවිත නොකළ වෙනස් ප්‍රශ්න 35ක් ඉතිරි වූ විට පමණි. අවසාන පරීක්ෂණය වෙනම අහඹු මිශ්‍රණයකි.");
  const groups=[
   {title:paperText("TERM 1","පළමු වාරය"),desc:paperText("Exam-style papers 01–03","විභාග ආකෘති පත්‍ර 01–03"),items:[1,2,3],icon:"🌱"},
   {title:paperText("TERM 2","දෙවන වාරය"),desc:paperText("Exam-style papers 04–06","විභාග ආකෘති පත්‍ර 04–06"),items:[4,5,6],icon:"📘"},
   {title:paperText("TERM 3","තෙවන වාරය"),desc:paperText("Exam-style papers 07–09","විභාග ආකෘති පත්‍ර 07–09"),items:[7,8,9],icon:"🏆"},
   {title:paperText("FULL-YEAR REVISION","වසර අවසාන පුනරීක්ෂණය"),desc:paperText("Full-year exam-style paper 10","වසර අවසාන විභාග ආකෘති පත්‍රය 10"),items:[10],icon:"⭐"}
  ];
- const limit=paperQuestionLimit(grade);
+ const limit=paperQuestionLimit(grade),availablePapers=availablePaperCount(bank,limit);
  const sections=groups.map(g=>'<section class="term-paper-section"><div class="daily-banner"><div class="daily-icon">'+g.icon+'</div><div><strong>'+g.title+'</strong><span>'+g.desc+'</span></div></div><div class="papergrid">'+g.items.map(n=>{
   const count=paperRowsForNumber(bank,n,limit).length;
   const disabled=count===0;
@@ -1590,7 +1607,7 @@ function openSubject(name){
   return '<article class="examcard"><div class="paper-number">📝 '+String(n).padStart(2,"0")+'</div><h3>'+paperText("Exam-Style Practice Paper ","විභාග ආකෘති පුහුණු පත්‍රය ")+String(n).padStart(2,"0")+'</h3><p>'+description+'</p><button class="paper-card-button" '+(disabled?'disabled aria-disabled="true"':'onclick="startExam('+n+')"')+'>'+buttonText+'</button></article>';
  }).join("")+'</div></section>').join("");
  const finalReady=bank.length>=limit;const finalCard='<section class="term-paper-section"><div class="papergrid"><article class="examcard"><div class="paper-number">🎯</div><h3>'+paperText("Randomised Final Test","අහඹු අවසාන පරීක්ෂණය")+'</h3><p>'+paperText(finalReady?"A 35-question mixed test selected from this subject’s distinct question bank.":"At least 35 distinct questions are needed for this test.",finalReady?"මෙම විෂයේ වෙනස් ප්‍රශ්න බැංකුවෙන් තෝරාගත් ප්‍රශ්න 35ක මිශ්‍ර පරීක්ෂණයකි.":"මෙම පරීක්ෂණයට වෙනස් ප්‍රශ්න 35ක් අවශ්‍යය.")+'</p><button class="paper-card-button" '+(finalReady?'onclick="startExam(\'FINAL_TEST\')"':'disabled aria-disabled="true"')+'>'+paperText("Start Final Test","අවසාන පරීක්ෂණය ආරම්භ කරන්න")+' →</button></article></div></section>';
- $("paperGrid").innerHTML='<div class="daily-banner"><div class="daily-icon">📚</div><div><strong>'+paperText("NOVALEARNIX ONLINE EXAM CENTRE","NOVALEARNIX මාර්ගගත විභාග මධ්‍යස්ථානය")+'</strong><span>'+paperText((bank.length>=limit?PAPER_COUNT:0)+" of 10 practice papers available + final test",(bank.length>=limit?PAPER_COUNT:0)+" / 10 පුහුණු පත්‍ර ලබාගත හැක + අවසාන පරීක්ෂණය")+'</span></div></div>'+sections+finalCard+'<div class="daily-banner"><div class="daily-icon">ℹ️</div><div><strong>'+paperText("About these papers","මෙම ප්‍රශ්න පත්‍ර පිළිබඳව")+'</strong><span>'+paperText("Questions are generated from the subject question bank currently available on Novalearnix. They are practice papers and are not presented as verbatim official past papers. Exact past-paper conversion can be added when verified source papers are available.","ප්‍රශ්න Novalearnix හි දැනට ඇති විෂය ප්‍රශ්න බැංකුවෙන් සකස් කර ඇත. මේවා පුහුණු පත්‍ර වන අතර නිල පැරණි ප්‍රශ්න පත්‍රවල එලෙසම පිටපත් කළ ප්‍රශ්න ලෙස ඉදිරිපත් නොකෙරේ. තහවුරු කළ මුල් ප්‍රශ්න පත්‍ර ලැබුණු විට ඒවා පදනම් කරගත් වෙනම පත්‍ර එක් කළ හැකිය.")+'</span></div></div>';
+ $("paperGrid").innerHTML='<div class="daily-banner"><div class="daily-icon">📚</div><div><strong>'+paperText("NOVALEARNIX ONLINE EXAM CENTRE","NOVALEARNIX මාර්ගගත විභාග මධ්‍යස්ථානය")+'</strong><span>'+paperText(availablePapers+" of 10 practice papers available + final test",availablePapers+" / 10 පුහුණු පත්‍ර ලබාගත හැක + අවසාන පරීක්ෂණය")+'</span></div></div>'+sections+finalCard+'<div class="daily-banner"><div class="daily-icon">ℹ️</div><div><strong>'+paperText("About these papers","මෙම ප්‍රශ්න පත්‍ර පිළිබඳව")+'</strong><span>'+paperText("Questions are generated from the subject question bank currently available on Novalearnix. They are practice papers and are not presented as verbatim official past papers. Exact past-paper conversion can be added when verified source papers are available.","ප්‍රශ්න Novalearnix හි දැනට ඇති විෂය ප්‍රශ්න බැංකුවෙන් සකස් කර ඇත. මේවා පුහුණු පත්‍ර වන අතර නිල පැරණි ප්‍රශ්න පත්‍රවල එලෙසම පිටපත් කළ ප්‍රශ්න ලෙස ඉදිරිපත් නොකෙරේ. තහවුරු කළ මුල් ප්‍රශ්න පත්‍ර ලැබුණු විට ඒවා පදනම් කරගත් වෙනම පත්‍ර එක් කළ හැකිය.")+'</span></div></div>';
 }function shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
 function permutations(items){if(items.length<=1)return [items];return items.flatMap((item,i)=>permutations(items.filter((_,j)=>j!==i)).map(rest=>[item,...rest]))}
 function grade7PtsPaper(n){if(n===2)return grade7PtsPaper2024();
@@ -1683,12 +1700,20 @@ function questionBankForSubject(subject,grade){
  return distinctQuestionRows(rows);
 }
 function paperQuestionLimit(grade){return 35;}
-function paperRowsForNumber(bank,n,limit){
- const number=Number(n);
- if(!Number.isInteger(number)||number<1||number>10)return [];
+function availablePaperCount(bank,limit){
+ const size=Number(limit)||0;
+ if(size<1)return 0;
  const unique=distinctQuestionRows((Array.isArray(bank)?bank:[]).map(normaliseQuestionRow).filter(Boolean));
- if(unique.length<limit)return [];
- return shuffle(unique).slice(0,limit);
+ return Math.min(PAPER_COUNT,Math.floor(unique.length/size));
+}
+function paperRowsForNumber(bank,n,limit){
+ const number=Number(n),size=Number(limit)||0;
+ if(!Number.isInteger(number)||number<1||number>PAPER_COUNT||size<1)return [];
+ const unique=distinctQuestionRows((Array.isArray(bank)?bank:[]).map(normaliseQuestionRow).filter(Boolean));
+ const start=(number-1)*size;
+ if(start+size>unique.length)return [];
+ // Fixed, non-overlapping slices: a source question is assigned to only one numbered paper.
+ return unique.slice(start,start+size);
 }
 function buildQuestionFromBankRow(row,si,primary){
  const [rawPrompt,correct,wrong1,wrong2,explain,statement,fillIn]=row;
@@ -2786,6 +2811,97 @@ window.runNovalearnixBrowserAI=async function(question,grade,subject,language,on
  if(!answer)throw new Error("No answer was generated. Please try again.");
  return answer;
 };
+</script>
+<script>
+/* 29 November: five new, independent game banks and five interactive study tools. */
+Object.assign(freshGameBanks,{
+ energy:[
+  {prompt:"A solar panel powers a small garden lamp. Which energy change happens in the panel?",options:["Light energy to electrical energy","Sound energy to heat energy","Chemical energy to sound energy","Movement energy to light energy"],answer:"Light energy to electrical energy",explain:"A solar panel converts incoming light into electrical energy."},
+  {prompt:"A bicycle slows when its brakes press against the wheel. Which energy transfer is most noticeable?",options:["Kinetic energy to thermal energy","Thermal energy to chemical energy","Sound energy to gravitational energy","Light energy to kinetic energy"],answer:"Kinetic energy to thermal energy",explain:"Friction between the brake parts and wheel warms the surfaces as the bicycle slows."},
+  {prompt:"A stretched elastic band is released and moves a paper ball. What is the main change?",options:["Elastic potential energy to kinetic energy","Sound energy to chemical energy","Thermal energy to light energy","Electrical energy to gravitational energy"],answer:"Elastic potential energy to kinetic energy",explain:"The stretched band stores elastic potential energy, which becomes movement when released."},
+  {prompt:"An electric kettle warms water. Which sequence best describes the main energy transfer?",options:["Electrical energy to thermal energy","Chemical energy to sound energy","Light energy to gravitational energy","Kinetic energy to electrical energy"],answer:"Electrical energy to thermal energy",explain:"The heating element transfers electrical energy into thermal energy in the water."},
+  {prompt:"Water stored high behind a dam flows through a turbine connected to a generator. What useful output does the generator produce?",options:["Electrical energy","Food energy","Only sound energy","Only chemical energy"],answer:"Electrical energy",explain:"Moving water turns the turbine, and the generator converts mechanical energy into electrical energy."}
+ ],
+ foodweb:[
+  {prompt:"In a grassland food web, which organism is a producer?",options:["Grass","Hawk","Frog","Grasshopper"],answer:"Grass",explain:"Green plants make their own food using light energy, so they are producers."},
+  {prompt:"A grasshopper eats grass. What is the grasshopper in this food relationship?",options:["Primary consumer","Producer","Decomposer","Sunlight source"],answer:"Primary consumer",explain:"An animal that eats a producer is a primary consumer."},
+  {prompt:"In a simple food-chain diagram, what do arrows usually show?",options:["The direction of energy transfer","The direction animals must walk","The size of each organism","The age of each organism"],answer:"The direction of energy transfer",explain:"Arrows point from the food source towards the organism that receives energy by eating it."},
+  {prompt:"Many decomposers break down dead leaves. What important result follows?",options:["Nutrients return to the environment","All sunlight disappears","The soil becomes a producer","Every consumer becomes a plant"],answer:"Nutrients return to the environment",explain:"Decomposers break down organic material and help recycle nutrients."},
+  {prompt:"If a predator population falls for a time and food remains plentiful, what may happen to its prey population?",options:["It may increase","It must become extinct immediately","It turns into a producer","It stops reproducing forever"],answer:"It may increase",explain:"With fewer predators, more prey may survive, although other factors also affect population size."}
+ ],
+ probability:[
+  {prompt:"A bag contains 3 red counters and 1 blue counter. Without looking, which colour is more likely to be picked?",options:["Red","Blue","Both are equally likely","Neither can be picked"],answer:"Red",explain:"There are three red counters but only one blue counter."},
+  {prompt:"A fair six-sided die is rolled. What is the probability of getting an even number?",options:["1/2","1/6","2/3","1"],answer:"1/2",explain:"The even outcomes are 2, 4 and 6: three of the six equally likely outcomes."},
+  {prompt:"Which probability describes an event that is certain to happen?",options:["1","0","1/4","1/2"],answer:"1",explain:"A certain event has probability 1, or 100%."},
+  {prompt:"A fair coin has two equally likely sides. What is the probability of tails on one toss?",options:["1/2","1/4","1","0"],answer:"1/2",explain:"One of the two equally likely outcomes is tails."},
+  {prompt:"A box has 2 green, 2 yellow and 1 purple tile. What is the probability of choosing a purple tile?",options:["1/5","2/5","1/2","4/5"],answer:"1/5",explain:"There is one purple tile among five tiles in total."}
+ ],
+ media:[
+  {prompt:"A post says, “This is the best school in the country!” but gives no evidence. Which part is it?",options:["An opinion or claim","A measured fact","A complete scientific result","A date"],answer:"An opinion or claim",explain:"The word “best” is a judgement unless clear criteria and evidence are provided."},
+  {prompt:"You find a surprising science claim online. What is a sensible first check?",options:["Look for the author, date and supporting evidence","Share it immediately","Trust it because it has a bright picture","Assume every comment is correct"],answer:"Look for the author, date and supporting evidence",explain:"Checking authorship, date and evidence helps judge whether information is reliable."},
+  {prompt:"A message is labelled “Advertisement”. What is its likely main purpose?",options:["To persuade people about a product or service","To record a neutral weather measurement","To prove every statement scientifically","To show a historical timeline"],answer:"To persuade people about a product or service",explain:"Advertisements are designed to attract attention and influence choices."},
+  {prompt:"Two reports give different numbers for the same event. What should you do before choosing one?",options:["Compare their sources, dates and methods","Choose the larger number automatically","Use the report with more colours","Ignore where the numbers came from"],answer:"Compare their sources, dates and methods",explain:"Reliable comparisons consider where information came from and how it was collected."},
+  {prompt:"A photograph is shared as proof of a recent event, but it has no date or location. What is the best conclusion?",options:["More context is needed before treating it as proof","The caption must be correct","Every old photograph shows a recent event","The image alone proves the claim"],answer:"More context is needed before treating it as proof",explain:"Images can be reused or presented without context; check the original source and details."}
+ ],
+ design:[
+  {prompt:"A team is designing a book holder for younger pupils. What should they identify first?",options:["What the users need the holder to do","The colour of the final poster only","How to decorate the box","The name of the team"],answer:"What the users need the holder to do",explain:"A useful design begins with understanding the problem and the people who will use the solution."},
+  {prompt:"A paper prototype is made before building the final model. Why is this useful?",options:["It lets the team test an idea cheaply and make changes","It guarantees the first design is perfect","It removes the need to measure","It makes feedback unnecessary"],answer:"It lets the team test an idea cheaply and make changes",explain:"A simple prototype helps reveal problems before more time and materials are used."},
+  {prompt:"A bridge model must span 30 cm and hold a small test load. Which note is a design constraint?",options:["The bridge must span at least 30 cm","The team likes blue","The model has a name","The group meets on Friday"],answer:"The bridge must span at least 30 cm",explain:"A constraint is a requirement or limit that the design must satisfy."},
+  {prompt:"A test shows that a model wobbles. What is the most useful next step?",options:["Record the result and improve the structure","Hide the test result","Declare success without changes","Stop measuring"],answer:"Record the result and improve the structure",explain:"Testing provides evidence that can guide a better design."},
+  {prompt:"A design is very strong but uses far more material than the project allows. What should the team do?",options:["Adjust the design to balance strength and material limits","Ignore the material limit","Remove all supports without testing","Stop considering the user's needs"],answer:"Adjust the design to balance strength and material limits",explain:"Good design balances performance with constraints such as materials, cost and size."}
+ ]
+});
+
+function novaDailyNumber(id){const el=document.getElementById(id);if(!el||el.value.trim()==="")return null;const n=Number(el.value);return Number.isFinite(n)?n:null}
+function novaDailyFmt(n){return Number.isInteger(n)?String(n):Number(n.toFixed(6)).toString()}
+function calculateNovaQuadratic(){
+ const a=novaDailyNumber("novaQuadA"),b=novaDailyNumber("novaQuadB"),c=novaDailyNumber("novaQuadC"),out=document.getElementById("novaQuadOut");
+ if(a===null||b===null||c===null){out.textContent="Enter all three coefficients.";return}
+ if(a===0){out.textContent="The coefficient a must not be zero for a quadratic equation.";return}
+ const d=b*b-4*a*c;
+ if(d<0){out.textContent="Discriminant = "+novaDailyFmt(d)+". There are no real roots.";return}
+ const root=Math.sqrt(d),x1=(-b-root)/(2*a),x2=(-b+root)/(2*a);
+ out.textContent="Discriminant = "+novaDailyFmt(d)+". "+(d===0?"Repeated real root: x = "+novaDailyFmt(x1):"Real roots: x = "+novaDailyFmt(x1)+" and x = "+novaDailyFmt(x2))+".";
+}
+function calculateNovaGradient(){
+ const x1=novaDailyNumber("novaGradX1"),y1=novaDailyNumber("novaGradY1"),x2=novaDailyNumber("novaGradX2"),y2=novaDailyNumber("novaGradY2"),out=document.getElementById("novaGradOut");
+ if([x1,y1,x2,y2].some(v=>v===null)){out.textContent="Enter all four coordinates.";return}
+ if(x1===x2){out.textContent="The line is vertical, so its gradient is undefined.";return}
+ const rise=y2-y1,run=x2-x1,m=rise/run;
+ out.textContent="Gradient = (y₂ − y₁) ÷ (x₂ − x₁) = "+novaDailyFmt(rise)+" ÷ "+novaDailyFmt(run)+" = "+novaDailyFmt(m)+".";
+}
+function calculateNovaQuartiles(){
+ const raw=document.getElementById("novaQuartileValues").value.trim(),out=document.getElementById("novaQuartileOut");
+ if(!raw){out.textContent="Enter at least four values separated by commas.";return}
+ const values=raw.split(",").map(x=>x.trim());
+ if(values.length<4||values.some(x=>x===""||!Number.isFinite(Number(x)))){out.textContent="Enter at least four valid numbers, separated by commas.";return}
+ const sorted=values.map(Number).sort((a,b)=>a-b);
+ const medianOf=a=>{const n=a.length,m=Math.floor(n/2);return n%2?a[m]:(a[m-1]+a[m])/2};
+ const mid=Math.floor(sorted.length/2),lower=sorted.slice(0,mid),upper=sorted.slice(sorted.length%2?mid+1:mid);
+ const q1=medianOf(lower),med=medianOf(sorted),q3=medianOf(upper);
+ out.textContent="Sorted data: "+sorted.map(novaDailyFmt).join(", ")+". Q1 = "+novaDailyFmt(q1)+", median = "+novaDailyFmt(med)+", Q3 = "+novaDailyFmt(q3)+", IQR = "+novaDailyFmt(q3-q1)+".";
+}
+function calculateNovaCuboidSurface(){
+ const l=novaDailyNumber("novaSurfaceLength"),w=novaDailyNumber("novaSurfaceWidth"),h=novaDailyNumber("novaSurfaceHeight"),unit=document.getElementById("novaSurfaceUnit").value,out=document.getElementById("novaSurfaceOut");
+ if([l,w,h].some(v=>v===null||v<=0)){out.textContent="Enter three positive dimensions.";return}
+ const area=2*(l*w+l*h+w*h);
+ out.textContent="Surface area = 2(lw + lh + wh) = "+novaDailyFmt(area)+" "+unit+"².";
+}
+function calculateNovaPercentChange(){
+ const oldValue=novaDailyNumber("novaPercentOld"),newValue=novaDailyNumber("novaPercentNew"),out=document.getElementById("novaPercentChangeOut");
+ if(oldValue===null||newValue===null){out.textContent="Enter both values.";return}
+ if(oldValue===0){out.textContent="Percentage change from an original value of zero is undefined.";return}
+ const change=(newValue-oldValue)/Math.abs(oldValue)*100;
+ out.textContent=(change>0?"Increase: ":change<0?"Decrease: ":"No change: ")+novaDailyFmt(Math.abs(change))+"%.";
+}
+
+// Validate that each new game has five complete, answerable rounds before exposing it.
+["energy","foodweb","probability","media","design"].forEach(name=>{
+ const bank=freshGameBanks[name];
+ if(!Array.isArray(bank)||bank.length!==5||bank.some(q=>!q.prompt||!q.explain||!Array.isArray(q.options)||q.options.length!==4||!q.options.includes(q.answer))){
+  console.error("Novalearnix daily game bank validation failed:",name);
+ }
+});
 </script>
 </body>
 </html>
