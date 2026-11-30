@@ -443,6 +443,18 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
  </div>
  <p class="feature-note">These tools show the method and units where relevant. Check the assumptions and include your working in written answers.</p>
 </section>
+
+<section class="feature-section" id="novaNov30Tools">
+ <div class="sectionhead"><div><h2>🧪 Five New Investigation Tools</h2><p>Explore sequences, vectors, waves and thermal energy with interactive calculations.</p></div></div>
+ <div class="tools-grid">
+  <article class="tool-card"><h3>Arithmetic Sequence Explorer</h3><p>Find a term and the sum of the first n terms in an arithmetic sequence.</p><label for="novaNov30ArithmeticFirst">First term (a)</label><input id="novaNov30ArithmeticFirst" type="number" step="any" value="4"><label for="novaNov30ArithmeticDiff">Common difference (d)</label><input id="novaNov30ArithmeticDiff" type="number" step="any" value="3"><label for="novaNov30ArithmeticN">Term number (n)</label><input id="novaNov30ArithmeticN" type="number" min="1" max="100000" step="1" value="8"><button type="button" onclick="calculateNovaArithmeticSequence()">Calculate</button><div id="novaNov30ArithmeticOut" class="tool-result" role="status" aria-live="polite">The nth term and sum will appear here.</div></article>
+  <article class="tool-card"><h3>Geometric Sequence Explorer</h3><p>Calculate a term and the finite sum of a geometric sequence.</p><label for="novaNov30GeometricFirst">First term (a)</label><input id="novaNov30GeometricFirst" type="number" step="any" value="2"><label for="novaNov30GeometricRatio">Common ratio (r)</label><input id="novaNov30GeometricRatio" type="number" step="any" value="2"><label for="novaNov30GeometricN">Term number (n)</label><input id="novaNov30GeometricN" type="number" min="1" max="1000" step="1" value="6"><button type="button" onclick="calculateNovaGeometricSequence()">Calculate</button><div id="novaNov30GeometricOut" class="tool-result" role="status" aria-live="polite">The nth term and finite sum will appear here.</div></article>
+  <article class="tool-card"><h3>Vector Components Lab</h3><p>Find the displacement vector from point A to point B, its magnitude and direction.</p><label for="novaNov30VectorX1">Point A — x₁</label><input id="novaNov30VectorX1" type="number" step="any" value="1"><label for="novaNov30VectorY1">Point A — y₁</label><input id="novaNov30VectorY1" type="number" step="any" value="2"><label for="novaNov30VectorX2">Point B — x₂</label><input id="novaNov30VectorX2" type="number" step="any" value="5"><label for="novaNov30VectorY2">Point B — y₂</label><input id="novaNov30VectorY2" type="number" step="any" value="5"><button type="button" onclick="calculateNovaVector()">Calculate vector</button><div id="novaNov30VectorOut" class="tool-result" role="status" aria-live="polite">Vector components and magnitude will appear here.</div></article>
+  <article class="tool-card"><h3>Wave Frequency &amp; Period Lab</h3><p>Convert frequency into the period of a repeating wave.</p><label for="novaNov30WaveFrequency">Frequency (Hz)</label><input id="novaNov30WaveFrequency" type="number" min="0.000001" step="any" value="5"><button type="button" onclick="calculateNovaWavePeriod()">Find period</button><div id="novaNov30WaveOut" class="tool-result" role="status" aria-live="polite">The period will appear here.</div></article>
+  <article class="tool-card"><h3>Thermal Energy Calculator</h3><p>Estimate heat transferred using Q = mcΔT.</p><label for="novaNov30HeatMass">Mass (kg)</label><input id="novaNov30HeatMass" type="number" min="0.000001" step="any" value="0.5"><label for="novaNov30HeatCapacity">Specific heat capacity (J/kg°C)</label><input id="novaNov30HeatCapacity" type="number" min="0.000001" step="any" value="4180"><label for="novaNov30HeatChange">Temperature change (°C)</label><input id="novaNov30HeatChange" type="number" step="any" value="10"><button type="button" onclick="calculateNovaThermalEnergy()">Calculate heat transfer</button><div id="novaNov30HeatOut" class="tool-result" role="status" aria-live="polite">Heat transferred will appear here.</div></article>
+ </div>
+ <p class="feature-note">These calculations run in your browser. Check units and assumptions when using results in science work.</p>
+</section>
 </section>
 
 <section id="environmentView" class="hidden">
@@ -525,6 +537,13 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
   <article class="entertainment-card"><div class="feature-icon">🎯</div><h3>Probability Puzzle Lab</h3><p>Compare possible outcomes and reason about simple chances using spinners, counters and dice.</p><div id="freshGameOutput-probability" class="mini-game-panel" role="status" aria-live="polite">Press Start to test your chance reasoning.</div><button type="button" onclick="startFreshGame('probability')">Start / restart</button></article>
   <article class="entertainment-card"><div class="feature-icon">📰</div><h3>Media Evidence Mission</h3><p>Check claims, distinguish facts from opinions and decide what evidence is worth trusting.</p><div id="freshGameOutput-media" class="mini-game-panel" role="status" aria-live="polite">Press Start to examine the first claim.</div><button type="button" onclick="startFreshGame('media')">Start / restart</button></article>
   <article class="entertainment-card"><div class="feature-icon">🧰</div><h3>Design Thinking Sprint</h3><p>Choose sensible design steps, test prototypes and balance practical constraints.</p><div id="freshGameOutput-design" class="mini-game-panel" role="status" aria-live="polite">Press Start to open the design brief.</div><button type="button" onclick="startFreshGame('design')">Start / restart</button></article>
+
+
+  <article class="entertainment-card"><div class="feature-icon">🧫</div><h3>Cell City Mission</h3><p>Explore how cell structures work together, using a city as a memory clue.</p><div id="freshGameOutput-cellcity" class="mini-game-panel" role="status" aria-live="polite">Press Start to enter Cell City.</div><button type="button" onclick="startFreshGame('cellcity')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🪨</div><h3>Rock Cycle Expedition</h3><p>Follow rock clues through weathering, erosion, heat, pressure and cooling.</p><div id="freshGameOutput-rockcycle" class="mini-game-panel" role="status" aria-live="polite">Press Start to investigate the rock cycle.</div><button type="button" onclick="startFreshGame('rockcycle')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🛡️</div><h3>Digital Footprint Defender</h3><p>Make thoughtful choices about privacy, passwords, sharing and online messages.</p><div id="freshGameOutput-digitalfootprint" class="mini-game-panel" role="status" aria-live="polite">Press Start to review your digital choices.</div><button type="button" onclick="startFreshGame('digitalfootprint')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">⛑️</div><h3>Hazard Ready Planner</h3><p>Practise calm, safe preparedness decisions and following trusted alerts.</p><div id="freshGameOutput-hazardready" class="mini-game-panel" role="status" aria-live="polite">Press Start to prepare a safety plan.</div><button type="button" onclick="startFreshGame('hazardready')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🔬</div><h3>Scientific Method Detective</h3><p>Identify variables, compare fair tests and draw evidence-based conclusions.</p><div id="freshGameOutput-investigation" class="mini-game-panel" role="status" aria-live="polite">Press Start to examine the first investigation.</div><button type="button" onclick="startFreshGame('investigation')">Start / restart</button></article>
 
  </div>
  <button class="secondary" onclick="goHome()">← Back to Home</button>
@@ -2903,5 +2922,89 @@ function calculateNovaPercentChange(){
  }
 });
 </script>
+
+<script>
+/* 30 November: five new original game banks and five interactive investigation tools. */
+Object.assign(freshGameBanks,{
+ cellcity:[
+  {prompt:"Which cell structure contains genetic material and controls many cell activities?",options:["Nucleus","Cell wall","Vacuole","Cytoplasm"],answer:"Nucleus",explain:"The nucleus contains most of a cell's genetic material and helps control cell activities."},
+  {prompt:"A cell membrane is like a city gate. What does it help do?",options:["Control what enters and leaves the cell","Make sunlight","Build the cell wall in every organism","Store all genetic information"],answer:"Control what enters and leaves the cell",explain:"The cell membrane regulates the movement of substances into and out of the cell."},
+  {prompt:"Which structure gives many plant cells extra support and shape?",options:["Cell wall","Nucleus","Mitochondrion","Cell membrane only"],answer:"Cell wall",explain:"The cell wall is a strong outer layer that supports and protects plant cells."},
+  {prompt:"Which plant-cell structure contains chlorophyll and captures light for photosynthesis?",options:["Chloroplast","Nucleus","Vacuole","Cell membrane"],answer:"Chloroplast",explain:"Chloroplasts contain chlorophyll, which absorbs light energy for photosynthesis."},
+  {prompt:"Which cell structures release usable energy from food during respiration?",options:["Mitochondria","Cell walls","Chloroplasts only","Ribosomes only"],answer:"Mitochondria",explain:"Mitochondria are important sites of aerobic respiration and energy release."}
+ ],
+ rockcycle:[
+  {prompt:"A rock surface breaks into smaller pieces because of rain, temperature changes and plant roots. What is this process called?",options:["Weathering","Condensation","Photosynthesis","Evaporation"],answer:"Weathering",explain:"Weathering breaks rock down in place; erosion can then move the particles."},
+  {prompt:"Layers of sediment are pressed together and minerals help bind them. Which rock type may form?",options:["Sedimentary rock","Metamorphic rock","Igneous rock","Metal alloy"],answer:"Sedimentary rock",explain:"Compaction and cementation can turn layers of sediment into sedimentary rock."},
+  {prompt:"A rock changes because it experiences strong heat and pressure without melting completely. What can form?",options:["Metamorphic rock","Sedimentary rock only","Soil only","A fossil fuel"],answer:"Metamorphic rock",explain:"Heat and pressure can change the minerals and texture of existing rock to form metamorphic rock."},
+  {prompt:"Molten rock cools and solidifies. Which broad rock group forms?",options:["Igneous rock","Sedimentary rock","Metamorphic rock","Organic soil"],answer:"Igneous rock",explain:"Igneous rocks form when magma or lava cools and solidifies."},
+  {prompt:"Which statement best describes the rock cycle?",options:["Rocks can change between types through different Earth processes","Every rock follows one fixed path only","All rocks become sedimentary in one day","Rocks never change after forming"],answer:"Rocks can change between types through different Earth processes",explain:"The rock cycle has no single starting point; rocks can change through weathering, heat, pressure, melting and cooling."}
+ ],
+ digitalfootprint:[
+  {prompt:"A public photo includes your home address in the background. What is the safest choice?",options:["Do not post it; remove or hide the private detail first","Post it quickly","Add your phone number too","Ask strangers to identify the house"],answer:"Do not post it; remove or hide the private detail first",explain:"Home addresses and other identifying details should be kept private online."},
+  {prompt:"Why should you use a different strong password for each important account?",options:["It limits the damage if one password is exposed","It makes every account public","It means you never need updates","It lets friends sign in for you"],answer:"It limits the damage if one password is exposed",explain:"Unique passwords help prevent one compromised account from unlocking other accounts."},
+  {prompt:"Someone sends an unexpected message asking for your login code. What should you do?",options:["Do not share the code; check with a trusted adult or the official service","Send the code immediately","Post the code in a group chat","Reply with your home address"],answer:"Do not share the code; check with a trusted adult or the official service",explain:"Verification codes are private. Unexpected requests for them should be treated cautiously."},
+  {prompt:"What is one reason to pause before sharing a post?",options:["It may be copied, saved or shared beyond the original audience","Every post disappears instantly","Only the writer can ever see it","A post cannot affect anyone"],answer:"It may be copied, saved or shared beyond the original audience",explain:"Online content can be copied or forwarded, so consider the audience and possible effects before sharing."},
+  {prompt:"An online conversation makes you feel pressured or uncomfortable. What is a sensible next step?",options:["Stop replying, use the service's safety controls and tell a trusted adult","Keep it secret and continue","Share more personal details","Meet the person alone"],answer:"Stop replying, use the service's safety controls and tell a trusted adult",explain:"You can end an uncomfortable interaction, use blocking or reporting tools, and ask a trusted adult for support."}
+ ],
+ hazardready:[
+  {prompt:"Your school issues an official severe-weather notice. Which source should guide the school's response?",options:["The official alert and the school's safety plan","An unverified forwarded message","A random comment online","A guess from a classmate"],answer:"The official alert and the school's safety plan",explain:"Use trusted official alerts and follow the safety instructions given by responsible adults."},
+  {prompt:"What is useful to agree with family members before an emergency?",options:["A safe meeting place and a way to contact one another","A plan to ignore alerts","A place that everyone must guess","A promise not to tell anyone"],answer:"A safe meeting place and a way to contact one another",explain:"A simple family communication and meeting plan can reduce confusion."},
+  {prompt:"Which group of items is sensible for a basic emergency kit?",options:["Drinking water, a torch and essential first-aid supplies","Only toys and decorations","Open food left in the sun","Heavy objects that are difficult to carry"],answer:"Drinking water, a torch and essential first-aid supplies",explain:"A basic kit can include water, a torch, first-aid supplies and important contact information."},
+  {prompt:"If local authorities advise people to move away from a flood-risk area, what should you do?",options:["Follow the official evacuation instructions with responsible adults","Walk through floodwater to inspect it","Wait beside a fast-flowing drain","Ignore the warning"],answer:"Follow the official evacuation instructions with responsible adults",explain:"Follow official instructions and do not enter floodwater; adults should guide the move to a safer place."},
+  {prompt:"You notice a fallen electrical cable after a storm. What is the safe response?",options:["Stay well away and tell an adult or emergency service","Touch it to see whether it is live","Move it with a stick","Let other pupils investigate"],answer:"Stay well away and tell an adult or emergency service",explain:"A fallen cable may be dangerous. Keep away and report it so trained people can respond."}
+ ],
+ investigation:[
+  {prompt:"A learner changes the amount of light reaching a plant and measures its growth. What is the independent variable?",options:["The amount of light","The measured plant growth","The ruler used to measure","The final graph"],answer:"The amount of light",explain:"The independent variable is the factor deliberately changed in an investigation."},
+  {prompt:"In the same investigation, what is the dependent variable?",options:["The plant's measured growth","The amount of light selected","The type of pot kept the same","The classroom wall colour"],answer:"The plant's measured growth",explain:"The dependent variable is the outcome that is measured."},
+  {prompt:"Why should the type of plant and amount of water be kept the same when testing light?",options:["To make the comparison fair","To guarantee the plant grows taller","To remove the need to record results","To change several factors at once"],answer:"To make the comparison fair",explain:"Keeping other relevant conditions constant helps show whether the changed light level is linked to the result."},
+  {prompt:"A learner repeats each measurement several times. What is a main benefit?",options:["It helps reveal variation and makes the result more reliable","It guarantees the expected result","It allows unusual results to be hidden","It changes the independent variable automatically"],answer:"It helps reveal variation and makes the result more reliable",explain:"Repeated trials can reduce the influence of random variation and help identify unusual measurements."},
+  {prompt:"The results do not support the learner's prediction. What should the learner do?",options:["Report the results honestly and revise the explanation if needed","Change the recorded numbers","Delete every result","Claim the prediction was proved"],answer:"Report the results honestly and revise the explanation if needed",explain:"Scientific conclusions should be based on recorded evidence, even when the prediction is not supported."}
+ ]
+});
+function novaNov30Number(id){const el=document.getElementById(id);if(!el||el.value.trim()==="")return null;const value=Number(el.value);return Number.isFinite(value)?value:null}
+function novaNov30Format(value){return Number.isInteger(value)?String(value):Number(value.toFixed(6)).toString()}
+function calculateNovaArithmeticSequence(){
+ const a=novaNov30Number("novaNov30ArithmeticFirst"),d=novaNov30Number("novaNov30ArithmeticDiff"),n=novaNov30Number("novaNov30ArithmeticN"),out=document.getElementById("novaNov30ArithmeticOut");
+ if(a===null||d===null||n===null||!Number.isInteger(n)||n<1||n>100000){out.textContent="Enter a, d and a whole-number n from 1 to 100,000.";return}
+ const term=a+(n-1)*d,sum=n*(2*a+(n-1)*d)/2;
+ out.textContent="Term "+n+" = a + (n − 1)d = "+novaNov30Format(term)+". Sum of the first "+n+" terms = "+novaNov30Format(sum)+".";
+}
+function calculateNovaGeometricSequence(){
+ const a=novaNov30Number("novaNov30GeometricFirst"),r=novaNov30Number("novaNov30GeometricRatio"),n=novaNov30Number("novaNov30GeometricN"),out=document.getElementById("novaNov30GeometricOut");
+ if(a===null||r===null||n===null||!Number.isInteger(n)||n<1||n>1000){out.textContent="Enter a, r and a whole-number n from 1 to 1,000.";return}
+ const term=a*Math.pow(r,n-1),sum=r===1?a*n:a*(Math.pow(r,n)-1)/(r-1);
+ if(!Number.isFinite(term)||!Number.isFinite(sum)){out.textContent="These values are too large to calculate safely. Try a smaller n or ratio.";return}
+ out.textContent="Term "+n+" = "+novaNov30Format(term)+". Sum of the first "+n+" terms = "+novaNov30Format(sum)+".";
+}
+function calculateNovaVector(){
+ const x1=novaNov30Number("novaNov30VectorX1"),y1=novaNov30Number("novaNov30VectorY1"),x2=novaNov30Number("novaNov30VectorX2"),y2=novaNov30Number("novaNov30VectorY2"),out=document.getElementById("novaNov30VectorOut");
+ if([x1,y1,x2,y2].some(v=>v===null)){out.textContent="Enter all four point coordinates.";return}
+ const dx=x2-x1,dy=y2-y1,magnitude=Math.hypot(dx,dy);
+ if(magnitude===0){out.textContent="A and B are the same point, so the displacement vector has zero magnitude and no defined direction.";return}
+ let angle=Math.atan2(dy,dx)*180/Math.PI;if(angle<0)angle+=360;
+ out.textContent="Vector AB = ("+novaNov30Format(dx)+", "+novaNov30Format(dy)+"). Magnitude = "+novaNov30Format(magnitude)+" units. Direction = "+novaNov30Format(angle)+"° from the positive x-axis.";
+}
+function calculateNovaWavePeriod(){
+ const f=novaNov30Number("novaNov30WaveFrequency"),out=document.getElementById("novaNov30WaveOut");
+ if(f===null||f<=0){out.textContent="Enter a frequency greater than zero hertz.";return}
+ const period=1/f,angular=2*Math.PI*f;
+ if(!Number.isFinite(period)||!Number.isFinite(angular)){out.textContent="This frequency is outside the calculator's supported range.";return}
+ out.textContent="Period T = 1 ÷ f = "+novaNov30Format(period)+" s. Angular frequency ω = 2πf ≈ "+novaNov30Format(angular)+" rad/s.";
+}
+function calculateNovaThermalEnergy(){
+ const m=novaNov30Number("novaNov30HeatMass"),c=novaNov30Number("novaNov30HeatCapacity"),dt=novaNov30Number("novaNov30HeatChange"),out=document.getElementById("novaNov30HeatOut");
+ if(m===null||c===null||dt===null||m<=0||c<=0){out.textContent="Enter positive mass and specific heat capacity, plus a temperature change.";return}
+ const q=m*c*dt;
+ if(!Number.isFinite(q)){out.textContent="These values are too large to calculate safely.";return}
+ out.textContent="Q = mcΔT = "+novaNov30Format(q)+" J. "+(q>0?"Positive Q means energy is transferred to the substance.":q<0?"Negative Q means energy is transferred from the substance.":"There is no temperature change, so Q = 0 J.");
+}
+const novaNov30GameNames=["cellcity","rockcycle","digitalfootprint","hazardready","investigation"];
+novaNov30GameNames.forEach(name=>{
+ const bank=freshGameBanks[name];
+ if(!Array.isArray(bank)||bank.length!==5||bank.some(q=>!q.prompt||!q.explain||!Array.isArray(q.options)||q.options.length!==4||!q.options.includes(q.answer)))console.error("Novalearnix game validation failed:",name);
+});
+</script>
+
 </body>
 </html>
