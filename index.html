@@ -324,7 +324,7 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topinner"><div class="brand"><span class="brandmark">✦</span> Novalearnix</div><div class="toplinks"><button id="navHome" class="active" onclick="goHome()">Home</button><button id="navSubjects" onclick="goSubjects()">Subjects</button><button id="navEntertainment" onclick="goEntertainment()">🎮 Entertainment</button><button id="navEnvironment" type="button" onclick="document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById('environmentView').classList.remove('hidden');document.querySelectorAll('.toplinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});try{renderEnvironmentExplorer()}catch(e){console.error('Environment loading error:',e)}">🌿 Environment</button><button id="navNumberWriting" onclick="goNumberWriting()">🔢 Number writing</button><button id="navMore" onclick="goMore()">More features</button><button id="navFeedback" onclick="goFeedback()">Feedback</button><button id="navAI" onclick="goAIStudy()">🤖 AI Study</button><button id="navSound" onclick="goSoundSettings()">🔊 Sound settings</button></div></div></div>
+<div class="topbar"><div class="topinner"><div class="brand"><span class="brandmark">✦</span> Novalearnix</div><div class="toplinks"><button id="navHome" class="active" onclick="goHome()">Home</button><button id="navMarks" onclick="goMarks()">📝 Exam Marks</button><button id="navSubjects" onclick="goSubjects()">Subjects</button><button id="navEntertainment" onclick="goEntertainment()">🎮 Entertainment</button><button id="navEnvironment" type="button" onclick="document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById('environmentView').classList.remove('hidden');document.querySelectorAll('.toplinks button').forEach(b=>b.classList.remove('active'));this.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});try{renderEnvironmentExplorer()}catch(e){console.error('Environment loading error:',e)}">🌿 Environment</button><button id="navNumberWriting" onclick="goNumberWriting()">🔢 Number writing</button><button id="navMore" onclick="goMore()">More features</button><button id="navFeedback" onclick="goFeedback()">Feedback</button><button id="navAI" onclick="goAIStudy()">🤖 AI Study</button><button id="navSound" onclick="goSoundSettings()">🔊 Sound settings</button></div></div></div>
 <main class="wrap">
 <section id="homeView">
 <div class="hero"><div><div class="eyebrow">Sri Lankan learning · Grades 1–13</div><h1>Learn something new.<br>Every single day.</h1><p>Welcome to Novalearnix. Explore school subjects from Grade 1 to A/L, practise by school term, and take a separate final test to check your learning.</p><button onclick="goSubjects()">Explore subjects&nbsp; →</button></div><div class="heroart">📚</div></div>
@@ -605,6 +605,52 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
 <div style="margin-top:16px"><button type="button" class="secondary" onclick="goEntertainment()">← Back to Entertainment Zone</button></div>
 </section>
 </section>
+
+<section id="marksView" class="hidden">
+ <div class="crumb"><a href="#" onclick="goHome();return false">Home</a> / Exam Marks</div>
+ <div class="feedback-hero"><div class="eyebrow">NOVALEARNIX RESULTS BOOK</div><h2>📝 Exam Marks</h2><p>Record your exam results, track your progress and see your percentages.</p></div>
+ <div class="marks-stats">
+  <article class="stat"><strong id="marksCount">0</strong><span>Exams recorded</span></article>
+  <article class="stat"><strong id="marksAverage">—</strong><span>Average percentage</span></article>
+  <article class="stat"><strong id="marksBest">—</strong><span>Best percentage</span></article>
+ </div>
+ <div class="card marks-entry">
+  <h3 id="marksFormTitle">Add an exam result</h3>
+  <form id="marksForm" onsubmit="saveExamMark(event)">
+   <div class="marks-form-grid">
+    <label>Student name<input id="markStudent" maxlength="50" placeholder="Your name or student name"></label>
+    <label>Grade<select id="markGrade"><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7" selected>Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="13">Grade 13</option></select></label>
+    <label>Subject<input id="markSubject" maxlength="60" required placeholder="e.g. Mathematics"></label>
+    <label>Exam name<input id="markExam" maxlength="80" required placeholder="e.g. Term Test 1"></label>
+    <label>Marks obtained<input id="markScore" type="number" min="0" step="any" required placeholder="e.g. 78"></label>
+    <label>Total marks<input id="markTotal" type="number" min="0.01" step="any" required value="100"></label>
+    <label>Exam date<input id="markDate" type="date" required></label>
+    <label>Notes (optional)<input id="markNotes" maxlength="160" placeholder="e.g. Improved in algebra"></label>
+   </div>
+   <div class="marks-actions"><button type="submit" id="markSaveButton">Save result</button><button type="button" class="secondary hidden" id="markCancelEdit" onclick="cancelMarkEdit()">Cancel edit</button></div>
+   <p class="notice" id="marksFormMessage" role="status">Your results are saved only in this browser on this device.</p>
+  </form>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="sectionhead"><div><h3>My exam results</h3><p>Search, review, edit or remove saved results.</p></div><input id="marksSearch" class="search" placeholder="Search student, subject or exam..." oninput="renderExamMarks()"></div>
+  <div id="marksTableWrap"><div class="empty">No exam marks saved yet. Add your first result above.</div></div>
+ </div>
+</section>
+<style>
+.marks-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.marks-entry{margin-top:16px}.marks-entry h3{margin-top:0}
+.marks-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.marks-form-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#465476}
+.marks-form-grid input,.marks-form-grid select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.marks-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.marks-table-scroll{overflow-x:auto}
+.marks-table{width:100%;border-collapse:collapse;min-width:690px;font-size:13px}
+.marks-table th,.marks-table td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.marks-table th{color:#66718a;background:#f7f8fd;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.marks-percent{font-weight:900;color:#315bd5}.marks-grade{font-weight:800}
+.marks-row-actions{display:flex;gap:6px}.marks-row-actions button{padding:7px 10px;font-size:12px}
+@media(max-width:650px){.marks-form-grid{grid-template-columns:1fr}.marks-stats{gap:8px}.marks-stats .stat{padding:12px}.marks-stats .stat strong{font-size:20px}}
+</style>
 </main>
 <footer>Novalearnix · Grades 1–13 Learning Hub<br>Keep practising. Keep progressing.</footer>
 <script>
@@ -1520,7 +1566,7 @@ function updateStats(){
  if($("homePaperCount"))$("homePaperCount").textContent=available;
 }
 function changeGrade(value){const g=Number(value);if(!Number.isInteger(g)||g<1||g>13)return;activeGrade=g;subjects=g<=5?makePrimarySubjects(g):subjectsForGrade(g);if($("welcomeText"))$("welcomeText").textContent="Welcome to Novalearnix Grade "+g+". Choose a subject and enjoy learning.";$("paperInfoText").textContent="Choose an interactive practice paper for Grade "+g+".";renderHome();if(!$("subjectsView").classList.contains("hidden"))renderSubjects()}
-function showView(id){["homeView","subjectsView","papersView","examView","feedbackView","moreView","learningToolsView","aiStudyView","soundSettingsView","numberWritingView","drawingView","entertainmentView","environmentView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");$("navHome").classList.toggle("active",id==="homeView");$("navSubjects").classList.toggle("active",id==="subjectsView");$("navFeedback").classList.toggle("active",id==="feedbackView");$("navMore").classList.toggle("active",id==="moreView");$("navEntertainment").classList.toggle("active",id==="entertainmentView");$("navEnvironment").classList.toggle("active",id==="environmentView");$("navSound").classList.toggle("active",id==="soundSettingsView");$("navAI").classList.toggle("active",id==="aiStudyView");window.scrollTo({top:0,behavior:"smooth"})}
+function showView(id){["homeView","subjectsView","papersView","examView","feedbackView","moreView","learningToolsView","aiStudyView","soundSettingsView","numberWritingView","drawingView","entertainmentView","environmentView","marksView"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");$("navHome").classList.toggle("active",id==="homeView");$("navMarks").classList.toggle("active",id==="marksView");$("navSubjects").classList.toggle("active",id==="subjectsView");$("navFeedback").classList.toggle("active",id==="feedbackView");$("navMore").classList.toggle("active",id==="moreView");$("navEntertainment").classList.toggle("active",id==="entertainmentView");$("navEnvironment").classList.toggle("active",id==="environmentView");$("navSound").classList.toggle("active",id==="soundSettingsView");$("navAI").classList.toggle("active",id==="aiStudyView");window.scrollTo({top:0,behavior:"smooth"})}
 let currentNumberWriting=1;
 const numberWritingNames={English:["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"],Sinhala:["එක","දෙක","තුන","හතර","පහ","හය","හත","අට","නවය","දහය"]};
 function goNumberWriting(){if(timer){clearInterval(timer);timer=null}showView("numberWritingView");drawNumberWriting()}
@@ -3158,6 +3204,94 @@ function checkNovaDec01Equation(){
   console.error("Novalearnix 1 December game validation failed:",name);
  }
 });
+
+/* Exam Marks register — stored locally in this browser */
+let editingExamMarkId=null;
+function goMarks(){
+ if(timer){clearInterval(timer);timer=null}
+ showView("marksView");
+ const gradeField=$("markGrade");
+ if(gradeField)gradeField.value=String(activeGrade||7);
+ if(!$("markDate").value)$("markDate").value=new Date().toISOString().slice(0,10);
+ renderExamMarks();
+}
+function getExamMarks(){
+ try{const value=JSON.parse(localStorage.getItem("novalearnixExamMarks")||"[]");return Array.isArray(value)?value:[]}
+ catch(e){return []}
+}
+function marksEscape(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function markLetter(percent){
+ if(percent>=90)return "A+";
+ if(percent>=80)return "A";
+ if(percent>=70)return "B";
+ if(percent>=60)return "C";
+ if(percent>=50)return "S";
+ return "Needs practice";
+}
+function renderExamMarks(){
+ const all=getExamMarks();
+ const search=($("marksSearch")?.value||"").trim().toLowerCase();
+ const filtered=all.filter(m=>[m.student,m.subject,m.exam,m.grade,m.notes].join(" ").toLowerCase().includes(search));
+ const percentages=all.map(m=>Number(m.score)/Number(m.total)*100).filter(Number.isFinite);
+ $("marksCount").textContent=all.length;
+ $("marksAverage").textContent=percentages.length?(percentages.reduce((a,b)=>a+b,0)/percentages.length).toFixed(1)+"%":"—";
+ $("marksBest").textContent=percentages.length?Math.max(...percentages).toFixed(1)+"%":"—";
+ const wrap=$("marksTableWrap");
+ if(!filtered.length){wrap.innerHTML='<div class="empty">'+(all.length?'No results match your search.':'No exam marks saved yet. Add your first result above.')+'</div>';return}
+ const rows=filtered.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(m=>{
+  const pct=Number(m.score)/Number(m.total)*100;
+  return '<tr><td>'+marksEscape(m.date)+'</td><td>'+marksEscape(m.student||"—")+'</td><td>Grade '+marksEscape(m.grade)+'</td><td>'+marksEscape(m.subject)+'</td><td>'+marksEscape(m.exam)+'</td><td><strong>'+marksEscape(m.score)+' / '+marksEscape(m.total)+'</strong></td><td class="marks-percent">'+pct.toFixed(1)+'%</td><td class="marks-grade">'+markLetter(pct)+'</td><td><div class="marks-row-actions"><button type="button" class="secondary" onclick="editExamMark(\''+m.id+'\')">Edit</button><button type="button" class="danger" onclick="deleteExamMark(\''+m.id+'\')">Delete</button></div></td></tr>';
+ }).join("");
+ wrap.innerHTML='<div class="marks-table-scroll"><table class="marks-table"><thead><tr><th>Date</th><th>Student</th><th>Grade</th><th>Subject</th><th>Exam</th><th>Marks</th><th>Percent</th><th>Result</th><th>Actions</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function saveExamMark(event){
+ event.preventDefault();
+ const score=Number($("markScore").value),total=Number($("markTotal").value);
+ if(!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){
+  $("marksFormMessage").textContent="Please enter valid marks. The obtained mark must be between 0 and the total mark.";
+  return;
+ }
+ const marks=getExamMarks();
+ const record={
+  id:editingExamMarkId||("mark-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)),
+  student:$("markStudent").value.trim(),grade:Number($("markGrade").value),
+  subject:$("markSubject").value.trim(),exam:$("markExam").value.trim(),
+  score:score,total:total,date:$("markDate").value,
+  notes:$("markNotes").value.trim()
+ };
+ if(!record.subject||!record.exam||!record.date){$("marksFormMessage").textContent="Please complete the subject, exam name and exam date.";return}
+ const index=marks.findIndex(m=>m.id===editingExamMarkId);
+ if(index>=0)marks[index]=record;else marks.push(record);
+ localStorage.setItem("novalearnixExamMarks",JSON.stringify(marks));
+ $("marksForm").reset();$("markTotal").value="100";$("markDate").value=new Date().toISOString().slice(0,10);$("markGrade").value=String(activeGrade||7);
+ editingExamMarkId=null;$("marksFormTitle").textContent="Add an exam result";$("markSaveButton").textContent="Save result";$("markCancelEdit").classList.add("hidden");
+ $("marksFormMessage").textContent="Exam result saved on this device.";
+ renderExamMarks();
+}
+function editExamMark(id){
+ const m=getExamMarks().find(x=>x.id===id);if(!m)return;
+ editingExamMarkId=id;
+ $("markStudent").value=m.student||"";$("markGrade").value=String(m.grade);
+ $("markSubject").value=m.subject;$("markExam").value=m.exam;
+ $("markScore").value=m.score;$("markTotal").value=m.total;
+ $("markDate").value=m.date;$("markNotes").value=m.notes||"";
+ $("marksFormTitle").textContent="Edit exam result";$("markSaveButton").textContent="Update result";$("markCancelEdit").classList.remove("hidden");
+ $("marksFormMessage").textContent="Change the details and choose Update result.";
+ $("marksForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function cancelMarkEdit(){
+ editingExamMarkId=null;$("marksForm").reset();$("markTotal").value="100";$("markDate").value=new Date().toISOString().slice(0,10);$("markGrade").value=String(activeGrade||7);
+ $("marksFormTitle").textContent="Add an exam result";$("markSaveButton").textContent="Save result";$("markCancelEdit").classList.add("hidden");$("marksFormMessage").textContent="Edit cancelled.";
+}
+function deleteExamMark(id){
+ const marks=getExamMarks();const item=marks.find(m=>m.id===id);if(!item)return;
+ if(!confirm("Delete the "+item.subject+" — "+item.exam+" result?"))return;
+ localStorage.setItem("novalearnixExamMarks",JSON.stringify(marks.filter(m=>m.id!==id)));
+ if(editingExamMarkId===id)cancelMarkEdit();
+ renderExamMarks();
+}
 </script>
 
 </body>
