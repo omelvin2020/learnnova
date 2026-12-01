@@ -1783,18 +1783,27 @@ function questionBankForSubject(subject,grade){
 function paperQuestionLimit(grade){return 20;}
 function availablePaperCount(bank,limit){
  const size=Number(limit)||0;
- if(size<1)return 0;
+ if(size<3)return 0;
  const unique=distinctQuestionRows((Array.isArray(bank)?bank:[]).map(normaliseQuestionRow).filter(Boolean));
- return Math.min(PAPER_COUNT,Math.floor(unique.length/size));
+ // Keep at least 18 different concepts in every 20-question paper.
+ return unique.length>=size-2?PAPER_COUNT:0;
 }
 function paperRowsForNumber(bank,n,limit){
  const number=Number(n),size=Number(limit)||0;
- if(!Number.isInteger(number)||number<1||number>PAPER_COUNT||size<1)return [];
+ if(!Number.isInteger(number)||number<1||number>PAPER_COUNT||size<3)return [];
  const unique=distinctQuestionRows((Array.isArray(bank)?bank:[]).map(normaliseQuestionRow).filter(Boolean));
- const start=(number-1)*size;
- if(start+size>unique.length)return [];
- // Fixed, non-overlapping slices: a source question is assigned to only one numbered paper.
- return unique.slice(start,start+size);
+ const distinctNeeded=size-2;
+ if(unique.length<distinctNeeded)return [];
+ // Rotate the 18+ distinct source questions between papers; never repeat a concept
+ // within the main section of a paper.
+ const start=((number-1)*distinctNeeded)%unique.length;
+ const selected=Array.from({length:distinctNeeded},(_,i)=>unique[(start+i)%unique.length]);
+ // At most two concept repeats per paper, and each repeat changes to short-answer form.
+ const variants=selected.slice(0,2).map(row=>{
+  const prompt=String(row[0]||"").replace(/^\\s*\\[[^\\]]+\\]\\s*/,"");
+  return ["[Short answer] "+prompt,row[1]||"", "", "", row[4]||row[5]||"", row[5]||"", ""];
+ });
+ return selected.concat(variants);
 }
 function buildQuestionFromBankRow(row,si,primary){
  const [rawPrompt,correct,wrong1,wrong2,explain,statement,fillIn]=row;
