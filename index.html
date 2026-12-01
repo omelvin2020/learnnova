@@ -1561,7 +1561,7 @@ function updateStats(){
  $("completedStat").textContent=done;
  const st=$("subjectTotal"),pt=$("paperTotal");
  if(st)st.textContent=subjects.length+" Grade "+activeGrade+" subjects";
- if(pt)pt.textContent=available+" available practice papers";
+ if(pt)pt.textContent=available+" available practice "+(available===1?"paper":"papers");
  if($("homeSubjectCount"))$("homeSubjectCount").textContent=subjects.length;
  if($("homePaperCount"))$("homePaperCount").textContent=available;
 }
@@ -1652,7 +1652,7 @@ function subjectCard(s){
  const available=Math.min(PAPER_COUNT,Math.floor(bankCount/paperQuestionLimit(activeGrade)));
  const done=available?Array.from({length:available},(_,i)=>i+1).filter(n=>p[progressId(s.name,n)]).length:0;
  const si=s.medium==="Sinhala";
- const availability=si?available+" / "+PAPER_COUNT+" පුහුණු පත්‍ර ලබාගත හැක":available+" of "+PAPER_COUNT+" practice papers available";
+ const availability=si?available+" / "+PAPER_COUNT+" පුහුණු පත්‍ර ලබාගත හැක":available+" of "+PAPER_COUNT+" practice "+(available===1?"paper":"papers")+" available";
  const openButton='<button onclick="openSubject(\''+s.name.replace(/'/g,"\\'")+'\')">'+(si?'ප්‍රශ්න පත්‍ර බලන්න':'View papers')+' →</button>';
  return '<article class="subject"><div class="subjecticon">'+s.icon+'</div><h3>'+(s.displayName||s.name)+'</h3>'+(s.stream?'<p><strong>'+s.stream+'</strong></p>':'')+(available?'<p>'+availability+' · '+done+'/'+available+' '+(si?'සම්පූර්ණයි':'completed')+'</p><div class="progress"><span style="width:'+(done/available*100)+'%"></span></div>'+openButton:'<p class="notice">'+(ready?(si?'ප්‍රමාණවත් වෙනස් ප්‍රශ්න තවම නොමැත':'Not enough distinct questions yet'):(si?'විෂය එක් කර ඇත · ප්‍රශ්න බැංකුව සකස් කරමින් පවතී':'Subject added · Question bank is being prepared.'))+'</p><button class="secondary" disabled>Coming soon</button>')+'</article>';
 }
