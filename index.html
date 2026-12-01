@@ -1800,7 +1800,7 @@ function paperRowsForNumber(bank,n,limit){
  const selected=Array.from({length:distinctNeeded},(_,i)=>unique[(start+i)%unique.length]);
  // At most two concept repeats per paper, and each repeat changes to short-answer form.
  const variants=selected.slice(0,2).map(row=>{
-  const prompt=String(row[0]||"").replace(/^\\s*\\[[^\\]]+\\]\\s*/,"");
+  const prompt=String(row[0]||"").replace(/^\s*\[[^\]]+\]\s*/,"");
   return ["[Short answer] "+prompt,row[1]||"", "", "", row[4]||row[5]||"", row[5]||"", ""];
  });
  return selected.concat(variants);
