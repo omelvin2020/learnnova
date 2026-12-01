@@ -3078,7 +3078,7 @@ function calculateNovaDec01GcdLcm(){
  const out=document.getElementById("novaDec01GcdOut"),raw=document.getElementById("novaDec01GcdValues").value.trim();
  if(!raw){out.textContent="Enter at least two whole numbers separated by commas.";return}
  const parts=raw.split(",").map(x=>x.trim());
- if(parts.length<2||parts.length>12||parts.some(x=>!/^\\s*[-+]?\\d+\\s*$/.test(x))){out.textContent="Enter 2–12 whole numbers, separated by commas.";return}
+ if(parts.length<2||parts.length>12||parts.some(x=>!/^\s*[-+]?\d+\s*$/.test(x))){out.textContent="Enter 2–12 whole numbers, separated by commas.";return}
  const values=parts.map(Number);
  if(values.some(x=>!Number.isSafeInteger(x)||Math.abs(x)>1000000000)){out.textContent="Use whole numbers between −1,000,000,000 and 1,000,000,000.";return}
  const gcd2=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a};
@@ -3116,7 +3116,7 @@ function calculateNovaDec01Exponential(){
 function novaDec01ParseFormula(formula){
  let rest=formula,atoms={};
  while(rest.length){
-  const match=/^([A-Z][a-z]?)(\\d*)/.exec(rest);
+  const match=/^([A-Z][a-z]?)(\d*)/.exec(rest);
   if(!match)throw new Error("Use element symbols with optional whole-number subscripts; brackets are not supported.");
   const count=match[2]?Number(match[2]):1;
   if(!Number.isSafeInteger(count)||count<1||count>1000000)throw new Error("A formula subscript must be a positive whole number.");
@@ -3135,7 +3135,7 @@ function checkNovaDec01Equation(){
   if(!terms.length||terms.length>6||terms.some(x=>!x))throw new Error("Each side must contain 1–6 formula terms separated by +.");
   const total={};
   terms.forEach(term=>{
-   const m=/^(\\d+)?\\s*([A-Z][A-Za-z0-9]*)$/.exec(term);
+   const m=/^(\d+)?\s*([A-Z][A-Za-z0-9]*)$/.exec(term);
    if(!m)throw new Error("Each term needs an optional whole-number coefficient followed by a simple formula.");
    const coefficient=m[1]?Number(m[1]):1;
    if(!Number.isSafeInteger(coefficient)||coefficient<1||coefficient>1000000)throw new Error("Coefficients must be positive whole numbers.");
