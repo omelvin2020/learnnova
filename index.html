@@ -1649,7 +1649,7 @@ function revealChallenge(){const answer=$("challengeButton").dataset.answer;if(!
 function subjectCard(s){
  const p=getProgress(),ready=Array.isArray(s.data)&&s.data.length>0;
  const bankCount=ready?questionBankForSubject(s,activeGrade).length:0;
- const available=Math.min(PAPER_COUNT,Math.floor(bankCount/paperQuestionLimit(activeGrade)));
+ const available=ready?availablePaperCount(questionBankForSubject(s,activeGrade),paperQuestionLimit(activeGrade)):0;
  const done=available?Array.from({length:available},(_,i)=>i+1).filter(n=>p[progressId(s.name,n)]).length:0;
  const si=s.medium==="Sinhala";
  const availability=si?available+" / "+PAPER_COUNT+" පුහුණු පත්‍ර ලබාගත හැක":available+" of "+PAPER_COUNT+" practice "+(available===1?"paper":"papers")+" available";
@@ -1673,7 +1673,7 @@ function openSubject(name){
   $("paperGrid").innerHTML='<div class="daily-banner"><div class="daily-icon">📘</div><div><strong>'+paperText("More questions coming soon","ප්‍රශ්න ඉක්මනින් එක් කෙරේ")+'</strong><span>'+paperText("Choose another subject with available questions.","ප්‍රශ්න ඇති වෙනත් විෂයක් තෝරන්න.")+'</span></div></div>';
   return;
  }
- $("paperInfoText").textContent=paperText("Choose a term and start an original exam-style practice paper. Answers are marked automatically and explanations are shown after submission. Each numbered paper contains 20 distinct questions from its own non-overlapping section of the deduplicated subject bank. A numbered paper is available only when 20 unused questions remain. The final test is a separate randomised mix.","වාරය තෝරා විෂය ප්‍රශ්න බැංකුවෙන් සකස් කළ මුල් පුහුණු පත්‍රයක් ආරම්භ කරන්න. පිළිතුරු ස්වයංක්‍රීයව ලකුණු කර පැහැදිලි කිරීම් පෙන්වයි. සෑම අංකිත පත්‍රයකම වෙනස් ප්‍රශ්න 20ක් ඇති අතර, එක් පත්‍රයකට වෙන් කළ ප්‍රශ්න වෙනත් අංකිත පත්‍රයක නැවත භාවිත නොවේ. තවත් පත්‍රයක් ලබාගත හැක්කේ භාවිත නොකළ වෙනස් ප්‍රශ්න 20ක් ඉතිරි වූ විට පමණි. අවසාන පරීක්ෂණය වෙනම අහඹු මිශ්‍රණයකි.");
+ $("paperInfoText").textContent=paperText("Choose a term and start an original exam-style practice paper. Answers are marked automatically and explanations are shown after submission. Each numbered paper contains 18 different questions and up to 2 short-answer review questions based on different question types. A subject needs at least 18 distinct source questions for its 10-paper set. Questions rotate between papers, and the final test is a separate randomised mix.","වාරය තෝරා විෂය ප්‍රශ්න බැංකුවෙන් සකස් කළ මුල් පුහුණු පත්‍රයක් ආරම්භ කරන්න. පිළිතුරු ස්වයංක්‍රීයව ලකුණු කර පැහැදිලි කිරීම් පෙන්වයි. සෑම අංකිත පත්‍රයකම වෙනස් ප්‍රශ්න 18ක් සහ වෙනස් ප්‍රශ්න ආකාරයකින් ඉදිරිපත් කරන කෙටි පිළිතුරු පුනරාවර්තන ප්‍රශ්න 2ක් දක්වා අඩංගු වේ. පත්‍ර 10 ලබාදීමට විෂයයක අවම වශයෙන් වෙනස් මූලාශ්‍ර ප්‍රශ්න 18ක් තිබිය යුතුය. ප්‍රශ්න පත්‍ර අතර මාරුවෙන් මාරුවට යොදාගන්නා අතර අවසාන පරීක්ෂණය වෙනම අහඹු මිශ්‍රණයකි.");
  const groups=[
   {title:paperText("TERM 1","පළමු වාරය"),desc:paperText("Exam-style papers 01–03","විභාග ආකෘති පත්‍ර 01–03"),items:[1,2,3],icon:"🌱"},
   {title:paperText("TERM 2","දෙවන වාරය"),desc:paperText("Exam-style papers 04–06","විභාග ආකෘති පත්‍ර 04–06"),items:[4,5,6],icon:"📘"},
@@ -1683,7 +1683,7 @@ function openSubject(name){
  const sections=groups.map(g=>'<section class="term-paper-section"><div class="daily-banner"><div class="daily-icon">'+g.icon+'</div><div><strong>'+g.title+'</strong><span>'+g.desc+'</span></div></div><div class="papergrid">'+g.items.map(n=>{
   const count=paperRowsForNumber(bank,n,limit).length;
   const disabled=count===0;
-  const description=count?paperText(count+" distinct question(s) · automatic marking",count+" වෙනස් ප්‍රශ්න · ස්වයංක්‍රීය ලකුණු"):paperText("Not enough distinct questions yet","තවමත් ප්‍රමාණවත් වෙනස් ප්‍රශ්න නැත");
+  const description=count?paperText("18 different questions + up to 2 review questions · automatic marking","වෙනස් ප්‍රශ්න 18ක් + පුනරාවර්තන ප්‍රශ්න 2ක් දක්වා · ස්වයංක්‍රීය ලකුණු"):paperText("Not enough distinct questions yet","තවමත් ප්‍රමාණවත් වෙනස් ප්‍රශ්න නැත");
   const buttonText=disabled?paperText("More questions needed","තවත් ප්‍රශ්න අවශ්‍යයි"):paperText("Start Paper ","පත්‍රය ආරම්භ කරන්න ")+n+" →";
   return '<article class="examcard"><div class="paper-number">📝 '+String(n).padStart(2,"0")+'</div><h3>'+paperText("Exam-Style Practice Paper ","විභාග ආකෘති පුහුණු පත්‍රය ")+String(n).padStart(2,"0")+'</h3><p>'+description+'</p><button class="paper-card-button" '+(disabled?'disabled aria-disabled="true"':'onclick="startExam('+n+')"')+'>'+buttonText+'</button></article>';
  }).join("")+'</div></section>').join("");
