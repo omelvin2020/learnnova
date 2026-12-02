@@ -467,6 +467,17 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
  </div>
  <p class="feature-note">These tools calculate in your browser. Check the units, assumptions and formula limits shown with each result.</p>
 </section>
+<section class="feature-section" id="novaDec02Tools">
+ <div class="sectionhead"><div><h2>🧭 Five New Applied Learning Tools</h2><p>Explore practical money calculations, solid geometry, circular sectors, coordinate geometry and data spread.</p></div></div>
+ <div class="tools-grid">
+  <article class="tool-card"><h3>🏷️ Discount &amp; Sale Price Lab</h3><p>Calculate a discount, optional tax and the final price of an item.</p><label for="novaDec02Price">Original price</label><input id="novaDec02Price" type="number" min="0.01" step="any" value="2500"><label for="novaDec02Discount">Discount (%)</label><input id="novaDec02Discount" type="number" min="0" max="100" step="any" value="15"><label for="novaDec02Tax">Tax after discount (%)</label><input id="novaDec02Tax" type="number" min="0" max="100" step="any" value="0"><button type="button" onclick="calculateNovaDec02Discount()">Calculate final price</button><div id="novaDec02DiscountOut" class="tool-result" role="status" aria-live="polite">Savings and final price will appear here.</div></article>
+  <article class="tool-card"><h3>🧊 Cylinder Measures Explorer</h3><p>Find the volume, curved surface area and total surface area of a cylinder.</p><label for="novaDec02CylinderRadius">Radius</label><input id="novaDec02CylinderRadius" type="number" min="0.000001" step="any" value="3"><label for="novaDec02CylinderHeight">Height</label><input id="novaDec02CylinderHeight" type="number" min="0.000001" step="any" value="8"><label for="novaDec02CylinderUnit">Length unit</label><select id="novaDec02CylinderUnit"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option></select><button type="button" onclick="calculateNovaDec02Cylinder()">Calculate cylinder measures</button><div id="novaDec02CylinderOut" class="tool-result" role="status" aria-live="polite">Cylinder measurements will appear here.</div></article>
+  <article class="tool-card"><h3>⭕ Sector &amp; Arc Explorer</h3><p>Calculate the arc length and sector area from a radius and central angle.</p><label for="novaDec02SectorRadius">Radius</label><input id="novaDec02SectorRadius" type="number" min="0.000001" step="any" value="6"><label for="novaDec02SectorAngle">Central angle (degrees)</label><input id="novaDec02SectorAngle" type="number" min="0.000001" max="360" step="any" value="90"><label for="novaDec02SectorUnit">Length unit</label><select id="novaDec02SectorUnit"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option></select><button type="button" onclick="calculateNovaDec02Sector()">Calculate sector measures</button><div id="novaDec02SectorOut" class="tool-result" role="status" aria-live="polite">Arc length and sector area will appear here.</div></article>
+  <article class="tool-card"><h3>📍 Coordinate Midpoint &amp; Distance Lab</h3><p>Enter two points to find their midpoint and the straight-line distance between them.</p><div class="row"><label for="novaDec02X1">Point A — x</label><input id="novaDec02X1" type="number" step="any" value="2"><label for="novaDec02Y1">Point A — y</label><input id="novaDec02Y1" type="number" step="any" value="3"></div><div class="row"><label for="novaDec02X2">Point B — x</label><input id="novaDec02X2" type="number" step="any" value="8"><label for="novaDec02Y2">Point B — y</label><input id="novaDec02Y2" type="number" step="any" value="11"></div><button type="button" onclick="calculateNovaDec02Coordinate()">Find midpoint and distance</button><div id="novaDec02CoordinateOut" class="tool-result" role="status" aria-live="polite">Coordinate results will appear here.</div></article>
+  <article class="tool-card"><h3>📊 Mean Absolute Deviation Explorer</h3><p>Measure how far a set of values typically lies from its median.</p><label for="novaDec02MadValues">Data values, separated by commas</label><input id="novaDec02MadValues" type="text" value="3, 5, 7, 9, 11" placeholder="e.g. 3, 5, 7, 9, 11"><button type="button" onclick="calculateNovaDec02Mad()">Calculate mean absolute deviation</button><div id="novaDec02MadOut" class="tool-result" role="status" aria-live="polite">Median and mean absolute deviation will appear here.</div></article>
+ </div>
+ <p class="feature-note">These tools calculate in your browser. Check the displayed units and the assumptions used by each formula.</p>
+</section>
 </section>
 
 <section id="environmentView" class="hidden">
@@ -561,6 +572,11 @@ footer{margin-top:45px;padding:45px 15px 35px;background:linear-gradient(110deg,
   <article class="entertainment-card"><div class="feature-icon">🖼️</div><h3>Art Studio Detective</h3><p>Investigate colour, texture, contrast, foreground and visual balance.</p><div id="freshGameOutput-artstudio" class="mini-game-panel" role="status" aria-live="polite">Press Start to examine the gallery clues.</div><button type="button" onclick="startFreshGame('artstudio')">Start / restart</button></article>
   <article class="entertainment-card"><div class="feature-icon">🎼</div><h3>Music Notation Navigator</h3><p>Read basic music symbols, beats, rests and measures.</p><div id="freshGameOutput-notation" class="mini-game-panel" role="status" aria-live="polite">Press Start to read the first music clue.</div><button type="button" onclick="startFreshGame('notation')">Start / restart</button></article>
   <article class="entertainment-card"><div class="feature-icon">🎤</div><h3>Speechcraft Challenge</h3><p>Plan a clear short talk with a suitable opening, evidence and conclusion.</p><div id="freshGameOutput-speechcraft" class="mini-game-panel" role="status" aria-live="polite">Press Start to prepare your first presentation.</div><button type="button" onclick="startFreshGame('speechcraft')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🥗</div><h3>Nutrition Label Inspector</h3><p>Read serving sizes and compare information on simple food labels across five rounds.</p><div id="freshGameOutput-nutrition" class="mini-game-panel" role="status" aria-live="polite">Press Start to inspect the first label.</div><button type="button" onclick="startFreshGame('nutrition')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">📏</div><h3>Map Scale Cartographer</h3><p>Convert map distances into real distances and solve five mapping missions.</p><div id="freshGameOutput-mapscale" class="mini-game-panel" role="status" aria-live="polite">Press Start to open the map scale.</div><button type="button" onclick="startFreshGame('mapscale')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">📈</div><h3>Graph Trend Analyst</h3><p>Interpret line-graph values, compare changes and identify trends in five challenges.</p><div id="freshGameOutput-graphtrend" class="mini-game-panel" role="status" aria-live="polite">Press Start to analyse the first graph.</div><button type="button" onclick="startFreshGame('graphtrend')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">🧊</div><h3>Geometry Net Builder</h3><p>Use clues about faces, edges and vertices to identify 3D solids and their nets.</p><div id="freshGameOutput-geonet" class="mini-game-panel" role="status" aria-live="polite">Press Start to build your first solid.</div><button type="button" onclick="startFreshGame('geonet')">Start / restart</button></article>
+  <article class="entertainment-card"><div class="feature-icon">💧</div><h3>Water Quality Detective</h3><p>Interpret simple water observations and choose evidence-based environmental conclusions.</p><div id="freshGameOutput-waterquality" class="mini-game-panel" role="status" aria-live="polite">Press Start to inspect the first sample report.</div><button type="button" onclick="startFreshGame('waterquality')">Start / restart</button></article>
 
  </div>
  <button class="secondary" onclick="goHome()">← Back to Home</button>
@@ -1547,7 +1563,7 @@ function makePrimarySubjects(g){
 let activeGrade=7;
 let subjects=grade7SubjectsAll.concat(makeCatalogSubjects(7).filter(x=>!grade7SubjectsAll.some(y=>y.name.toLowerCase()===x.name.toLowerCase())));
 
-const PAPER_COUNT=10;
+const PAPER_COUNT=11;
 const types=["Multiple choice","True or false","Fill in the blank","Short answer","Matching pairs","Arrange in order"];
 let activeSubject=null,activePaper=1,questions=[],answers={},currentQ=0,timer=null,secondsLeft=7200,submitted=false;
 const $=id=>document.getElementById(id);
@@ -1657,7 +1673,7 @@ function subjectCard(s){
  return '<article class="subject"><div class="subjecticon">'+s.icon+'</div><h3>'+(s.displayName||s.name)+'</h3>'+(s.stream?'<p><strong>'+s.stream+'</strong></p>':'')+(available?'<p>'+availability+' · '+done+'/'+available+' '+(si?'සම්පූර්ණයි':'completed')+'</p><div class="progress"><span style="width:'+(done/available*100)+'%"></span></div>'+openButton:'<p class="notice">'+(ready?(si?'ප්‍රමාණවත් වෙනස් ප්‍රශ්න තවම නොමැත':'Not enough distinct questions yet'):(si?'විෂය එක් කර ඇත · ප්‍රශ්න බැංකුව සකස් කරමින් පවතී':'Subject added · Question bank is being prepared.'))+'</p><button class="secondary" disabled>Coming soon</button>')+'</article>';
 }
 function renderSubjects(){const q=($("subjectSearch").value||"").toLowerCase();const list=subjects.filter(s=>s.name.toLowerCase().includes(q)||(s.displayName||"").toLowerCase().includes(q));$("subjectGrid").innerHTML=list.length?list.map(subjectCard).join(""):'<div class="empty">No subjects found.</div>'}
-function isSinhalaPaper(){return !!activeSubject&&(activeSubject.medium==="Sinhala"||(activeGrade===7&&!!activeSubject.displayName))}
+function isSinhalaPaper(){return !!activeSubject&&(activeSubject.medium==="Sinhala"||(activeGrade===7&&(!!activeSubject.displayName||activeSubject.name==="Sinhala")))}
 function paperText(en,si){return isSinhalaPaper()?si:en}
 
 function openSubject(name){
@@ -1673,22 +1689,22 @@ function openSubject(name){
   $("paperGrid").innerHTML='<div class="daily-banner"><div class="daily-icon">📘</div><div><strong>'+paperText("More questions coming soon","ප්‍රශ්න ඉක්මනින් එක් කෙරේ")+'</strong><span>'+paperText("Choose another subject with available questions.","ප්‍රශ්න ඇති වෙනත් විෂයක් තෝරන්න.")+'</span></div></div>';
   return;
  }
- $("paperInfoText").textContent=paperText("Choose a term and start an original exam-style practice paper. Answers are marked automatically and explanations are shown after submission. Each numbered paper contains 18 different questions and up to 2 short-answer review questions based on different question types. A subject needs at least 18 distinct source questions for its 10-paper set. Questions rotate between papers, and the final test is a separate randomised mix.","වාරය තෝරා විෂය ප්‍රශ්න බැංකුවෙන් සකස් කළ මුල් පුහුණු පත්‍රයක් ආරම්භ කරන්න. පිළිතුරු ස්වයංක්‍රීයව ලකුණු කර පැහැදිලි කිරීම් පෙන්වයි. සෑම අංකිත පත්‍රයකම වෙනස් ප්‍රශ්න 18ක් සහ වෙනස් ප්‍රශ්න ආකාරයකින් ඉදිරිපත් කරන කෙටි පිළිතුරු පුනරාවර්තන ප්‍රශ්න 2ක් දක්වා අඩංගු වේ. පත්‍ර 10 ලබාදීමට විෂයයක අවම වශයෙන් වෙනස් මූලාශ්‍ර ප්‍රශ්න 18ක් තිබිය යුතුය. ප්‍රශ්න පත්‍ර අතර මාරුවෙන් මාරුවට යොදාගන්නා අතර අවසාන පරීක්ෂණය වෙනම අහඹු මිශ්‍රණයකි.");
+ $("paperInfoText").textContent=paperText("Choose a term and start an original exam-style practice paper. Answers are marked automatically and explanations are shown after submission. Each numbered paper contains 20 distinct questions with no repeated concepts inside the paper. A subject needs at least 20 distinct source questions for its 11-paper set. Questions rotate between papers, and the final test is a separate randomised mix.","වාරය තෝරා විෂය ප්‍රශ්න බැංකුවෙන් සකස් කළ මුල් පුහුණු පත්‍රයක් ආරම්භ කරන්න. පිළිතුරු ස්වයංක්‍රීයව ලකුණු කර පැහැදිලි කිරීම් පෙන්වයි. සෑම අංකිත පත්‍රයකම එකිනෙකට වෙනස් ප්‍රශ්න 20ක් අඩංගු වේ. එක් පත්‍රයක් තුළ එකම සංකල්පය නැවත නොයොදයි. පත්‍ර 11 ලබාදීමට විෂයයක අවම වශයෙන් වෙනස් මූලාශ්‍ර ප්‍රශ්න 20ක් තිබිය යුතුය. ප්‍රශ්න පත්‍ර අතර ප්‍රශ්න මාරුවෙන් මාරුවට යොදාගන්නා අතර අවසාන පරීක්ෂණය වෙනම අහඹු මිශ්‍රණයකි.");
  const groups=[
   {title:paperText("TERM 1","පළමු වාරය"),desc:paperText("Exam-style papers 01–03","විභාග ආකෘති පත්‍ර 01–03"),items:[1,2,3],icon:"🌱"},
   {title:paperText("TERM 2","දෙවන වාරය"),desc:paperText("Exam-style papers 04–06","විභාග ආකෘති පත්‍ර 04–06"),items:[4,5,6],icon:"📘"},
-  {title:paperText("TERM 3","තෙවන වාරය"),desc:paperText("Exam-style papers 07–10","විභාග ආකෘති පත්‍ර 07–10"),items:[7,8,9,10],icon:"🏆"}
+  {title:paperText("TERM 3","තෙවන වාරය"),desc:paperText("Exam-style papers 07–11","විභාග ආකෘති පත්‍ර 07–11"),items:[7,8,9,10,11],icon:"🏆"}
  ];
  const limit=paperQuestionLimit(grade),availablePapers=availablePaperCount(bank,limit);
  const sections=groups.map(g=>'<section class="term-paper-section"><div class="daily-banner"><div class="daily-icon">'+g.icon+'</div><div><strong>'+g.title+'</strong><span>'+g.desc+'</span></div></div><div class="papergrid">'+g.items.map(n=>{
   const count=paperRowsForNumber(bank,n,limit).length;
   const disabled=count===0;
-  const description=count?paperText("18 different questions + up to 2 review questions · automatic marking","වෙනස් ප්‍රශ්න 18ක් + පුනරාවර්තන ප්‍රශ්න 2ක් දක්වා · ස්වයංක්‍රීය ලකුණු"):paperText("Not enough distinct questions yet","තවමත් ප්‍රමාණවත් වෙනස් ප්‍රශ්න නැත");
+  const description=count?paperText("20 distinct questions · automatic marking","එකිනෙකට වෙනස් ප්‍රශ්න 20ක් · ස්වයංක්‍රීය ලකුණු"):paperText("Not enough distinct questions yet","තවමත් ප්‍රමාණවත් වෙනස් ප්‍රශ්න නැත");
   const buttonText=disabled?paperText("More questions needed","තවත් ප්‍රශ්න අවශ්‍යයි"):paperText("Start Paper ","පත්‍රය ආරම්භ කරන්න ")+n+" →";
-  return '<article class="examcard"><div class="paper-number">📝 '+String(n).padStart(2,"0")+'</div><h3>'+paperText("Exam-Style Practice Paper ","විභාග ආකෘති පුහුණු පත්‍රය ")+String(n).padStart(2,"0")+'</h3><p>'+description+'</p><button class="paper-card-button" '+(disabled?'disabled aria-disabled="true"':'onclick="startExam('+n+')"')+'>'+buttonText+'</button></article>';
+  return '<article class="examcard '+(n===PAPER_COUNT?'newtoday':'')+'">'+(n===PAPER_COUNT?'<span class="newtag">'+paperText("NEW TODAY","අද අලුත්")+'</span>':'')+'<div class="paper-number">📝 '+String(n).padStart(2,"0")+'</div><h3>'+paperText("Exam-Style Practice Paper ","විභාග ආකෘති පුහුණු පත්‍රය ")+String(n).padStart(2,"0")+'</h3><p>'+description+'</p><button class="paper-card-button" '+(disabled?'disabled aria-disabled="true"':'onclick="startExam('+n+')"')+'>'+buttonText+'</button></article>';
  }).join("")+'</div></section>').join("");
- const finalReady=bank.length>=limit;const finalCard='<section class="term-paper-section"><div class="papergrid"><article class="examcard"><div class="paper-number">🎯</div><h3>'+paperText("Randomised Final Test","අහඹු අවසාන පරීක්ෂණය")+'</h3><p>'+paperText(finalReady?"A 20-question mixed test selected from this subject’s distinct question bank.":"At least 20 distinct questions are needed for this test.",finalReady?"මෙම විෂයේ වෙනස් ප්‍රශ්න බැංකුවෙන් තෝරාගත් ප්‍රශ්න 20ක මිශ්‍ර පරීක්ෂණයකි.":"මෙම පරීක්ෂණයට වෙනස් ප්‍රශ්න 20ක් අවශ්‍යය.")+'</p><button class="paper-card-button" '+(finalReady?'onclick="startExam(\'FINAL_TEST\')"':'disabled aria-disabled="true"')+'>'+paperText("Start Final Test","අවසාන පරීක්ෂණය ආරම්භ කරන්න")+' →</button></article></div></section>';
- $("paperGrid").innerHTML='<div class="daily-banner"><div class="daily-icon">📚</div><div><strong>'+paperText("NOVALEARNIX ONLINE EXAM CENTRE","NOVALEARNIX මාර්ගගත විභාග මධ්‍යස්ථානය")+'</strong><span>'+paperText(availablePapers+" of 10 practice papers available + final test",availablePapers+" / 10 පුහුණු පත්‍ර ලබාගත හැක + අවසාන පරීක්ෂණය")+'</span></div></div>'+sections+finalCard+'<div class="daily-banner"><div class="daily-icon">ℹ️</div><div><strong>'+paperText("About these papers","මෙම ප්‍රශ්න පත්‍ර පිළිබඳව")+'</strong><span>'+paperText("Questions are generated from the subject question bank currently available on Novalearnix. They are practice papers and are not presented as verbatim official past papers. Exact past-paper conversion can be added when verified source papers are available.","ප්‍රශ්න Novalearnix හි දැනට ඇති විෂය ප්‍රශ්න බැංකුවෙන් සකස් කර ඇත. මේවා පුහුණු පත්‍ර වන අතර නිල පැරණි ප්‍රශ්න පත්‍රවල එලෙසම පිටපත් කළ ප්‍රශ්න ලෙස ඉදිරිපත් නොකෙරේ. තහවුරු කළ මුල් ප්‍රශ්න පත්‍ර ලැබුණු විට ඒවා පදනම් කරගත් වෙනම පත්‍ර එක් කළ හැකිය.")+'</span></div></div>';
+ const finalReady=distinctQuestionRows(bank).length>=limit;const finalCard='<section class="term-paper-section"><div class="papergrid"><article class="examcard"><div class="paper-number">🎯</div><h3>'+paperText("Randomised Final Test","අහඹු අවසාන පරීක්ෂණය")+'</h3><p>'+paperText(finalReady?"A 20-question mixed test selected from this subject’s distinct question bank.":"At least 20 distinct questions are needed for this test.",finalReady?"මෙම විෂයේ වෙනස් ප්‍රශ්න බැංකුවෙන් තෝරාගත් ප්‍රශ්න 20ක මිශ්‍ර පරීක්ෂණයකි.":"මෙම පරීක්ෂණයට වෙනස් ප්‍රශ්න 20ක් අවශ්‍යය.")+'</p><button class="paper-card-button" '+(finalReady?'onclick="startExam(\'FINAL_TEST\')"':'disabled aria-disabled="true"')+'>'+paperText("Start Final Test","අවසාන පරීක්ෂණය ආරම්භ කරන්න")+' →</button></article></div></section>';
+ $("paperGrid").innerHTML='<div class="daily-banner"><div class="daily-icon">📚</div><div><strong>'+paperText("NOVALEARNIX ONLINE EXAM CENTRE","NOVALEARNIX මාර්ගගත විභාග මධ්‍යස්ථානය")+'</strong><span>'+paperText(availablePapers+" of "+PAPER_COUNT+" practice papers available + final test",availablePapers+" / "+PAPER_COUNT+" පුහුණු පත්‍ර ලබාගත හැක + අවසාන පරීක්ෂණය")+'</span></div></div>'+sections+finalCard+'<div class="daily-banner"><div class="daily-icon">ℹ️</div><div><strong>'+paperText("About these papers","මෙම ප්‍රශ්න පත්‍ර පිළිබඳව")+'</strong><span>'+paperText("Questions are generated from the subject question bank currently available on Novalearnix. They are practice papers and are not presented as verbatim official past papers. Exact past-paper conversion can be added when verified source papers are available.","ප්‍රශ්න Novalearnix හි දැනට ඇති විෂය ප්‍රශ්න බැංකුවෙන් සකස් කර ඇත. මේවා පුහුණු පත්‍ර වන අතර නිල පැරණි ප්‍රශ්න පත්‍රවල එලෙසම පිටපත් කළ ප්‍රශ්න ලෙස ඉදිරිපත් නොකෙරේ. තහවුරු කළ මුල් ප්‍රශ්න පත්‍ර ලැබුණු විට ඒවා පදනම් කරගත් වෙනම පත්‍ර එක් කළ හැකිය.")+'</span></div></div>';
 }function shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
 function permutations(items){if(items.length<=1)return [items];return items.flatMap((item,i)=>permutations(items.filter((_,j)=>j!==i)).map(rest=>[item,...rest]))}
 function grade7PtsPaper(n){if(n===2)return grade7PtsPaper2024();
@@ -1785,25 +1801,17 @@ function availablePaperCount(bank,limit){
  const size=Number(limit)||0;
  if(size<3)return 0;
  const unique=distinctQuestionRows((Array.isArray(bank)?bank:[]).map(normaliseQuestionRow).filter(Boolean));
- // Keep at least 18 different concepts in every 20-question paper.
- return unique.length>=size-2?PAPER_COUNT:0;
+ // Publish a paper only when every question can represent a distinct source concept.
+ return unique.length>=size?PAPER_COUNT:0;
 }
 function paperRowsForNumber(bank,n,limit){
  const number=Number(n),size=Number(limit)||0;
  if(!Number.isInteger(number)||number<1||number>PAPER_COUNT||size<3)return [];
  const unique=distinctQuestionRows((Array.isArray(bank)?bank:[]).map(normaliseQuestionRow).filter(Boolean));
- const distinctNeeded=size-2;
- if(unique.length<distinctNeeded)return [];
- // Rotate the 18+ distinct source questions between papers; never repeat a concept
- // within the main section of a paper.
- const start=((number-1)*distinctNeeded)%unique.length;
- const selected=Array.from({length:distinctNeeded},(_,i)=>unique[(start+i)%unique.length]);
- // At most two concept repeats per paper, and each repeat changes to short-answer form.
- const variants=selected.slice(0,2).map(row=>{
-  const prompt=String(row[0]||"").replace(/^\s*\[[^\]]+\]\s*/,"");
-  return ["[Short answer] "+prompt,row[1]||"", "", "", row[4]||row[5]||"", row[5]||"", ""];
- });
- return selected.concat(variants);
+ if(unique.length<size)return [];
+ // Rotate the starting question between papers while keeping all questions distinct.
+ const start=(number-1)%unique.length;
+ return Array.from({length:size},(_,i)=>unique[(start+i)%unique.length]);
 }
 function buildQuestionFromBankRow(row,si,primary){
  const [rawPrompt,correct,wrong1,wrong2,explain,statement,fillIn]=row;
@@ -3300,6 +3308,92 @@ function deleteExamMark(id){
  if(editingExamMarkId===id)cancelMarkEdit();
  renderExamMarks();
 }
+
+Object.assign(freshGameBanks,{
+ nutrition:[
+  {prompt:"A label says one serving contains 160 kcal. How much energy is listed for two servings?",detail:"Serving size: 40 g · Energy: 160 kcal per serving",options:["320 kcal","200 kcal","160 kcal","80 kcal"],answer:"320 kcal",explain:"Two servings contain 2 × 160 = 320 kcal."},
+  {prompt:"A drink label lists 6 g of sugar per serving. What is the total for three servings?",detail:"Sugar: 6 g per serving · Servings: 3",options:["18 g","9 g","12 g","6 g"],answer:"18 g",explain:"6 × 3 = 18 g of sugar across three servings."},
+  {prompt:"Which nutrient is listed in the greater amount?",detail:"Protein: 4 g · Fibre: 3 g · Both values are per serving",options:["Protein","Fibre","They are equal","The label gives no values"],answer:"Protein",explain:"4 g is greater than 3 g."},
+  {prompt:"Two products list sodium as 120 mg and 210 mg per serving. Which has the lower listed amount?",detail:"Product A: 120 mg · Product B: 210 mg",options:["Product A","Product B","Both are equal","Neither has sodium"],answer:"Product A",explain:"120 mg is lower than 210 mg."},
+  {prompt:"A pack contains five equal servings. If two servings are used, how many servings remain?",detail:"Total servings: 5 · Used: 2",options:["3 servings","2 servings","5 servings","7 servings"],answer:"3 servings",explain:"5 − 2 = 3 servings remain."}
+ ],
+ mapscale:[
+  {prompt:"A map scale says 1 cm represents 2 km. What real distance does 4.5 cm represent?",options:["9 km","6.5 km","4.5 km","12 km"],answer:"9 km",explain:"4.5 × 2 = 9 km."},
+  {prompt:"A map uses a scale of 1:50,000. What real distance is represented by 1 cm?",options:["500 m","50 m","5 km","50 km"],answer:"500 m",explain:"50,000 cm = 500 m, so 1 cm on the map represents 500 m on the ground."},
+  {prompt:"On a map with a scale of 1 cm to 1 km, two places are 3 cm apart. What is their real distance?",options:["3 km","1 km","30 km","300 m"],answer:"3 km",explain:"Each centimetre represents 1 km, so 3 cm represents 3 km."},
+  {prompt:"A walking route is 12 km long. A map scale is 1 cm to 3 km. How long should the route be on the map?",options:["4 cm","9 cm","15 cm","36 cm"],answer:"4 cm",explain:"12 ÷ 3 = 4 cm."},
+  {prompt:"A map scale is 1:25,000. What real distance does 4 cm represent?",options:["1 km","100 m","10 km","250 m"],answer:"1 km",explain:"4 × 25,000 cm = 100,000 cm = 1,000 m = 1 km."}
+ ],
+ graphtrend:[
+  {prompt:"A line graph shows values 12, 15, 18 and 21 over four equal time steps. What is the increase at each step?",detail:"Step 1: 12 · Step 2: 15 · Step 3: 18 · Step 4: 21",options:["3","6","9","12"],answer:"3",explain:"Each value is 3 greater than the previous value."},
+  {prompt:"A graph rises from 14 units to 23 units. What is the total increase?",detail:"Starting value: 14 · Ending value: 23",options:["9 units","7 units","37 units","14 units"],answer:"9 units",explain:"23 − 14 = 9 units."},
+  {prompt:"A straight line on a distance-time graph becomes steeper. What does this usually indicate?",options:["A greater speed","A smaller distance at every time","The object has stopped","Time is moving backwards"],answer:"A greater speed",explain:"On a distance-time graph, a steeper gradient represents a greater speed."},
+  {prompt:"A graph shows the same value at 9 a.m. and 10 a.m. What happened during that interval?",options:["The measured quantity did not change","It doubled","It became zero","The graph cannot show time"],answer:"The measured quantity did not change",explain:"Equal consecutive values indicate no change in the measured quantity."},
+  {prompt:"A line graph falls from 48 to 36. What is the decrease?",options:["12","14","24","84"],answer:"12",explain:"48 − 36 = 12."}
+ ],
+ geonet:[
+  {prompt:"Which arrangement is a valid net for a cube?",options:["Four squares in a row, with one square above and one below the second square","Six squares in one straight row","A rectangle made from six squares in a 2 by 3 block","Five separate squares"],answer:"Four squares in a row, with one square above and one below the second square",explain:"This cross-shaped arrangement can fold to make the six faces of a cube."},
+  {prompt:"What shapes are needed for a simple net of a triangular prism?",options:["Three rectangles and two triangles","Six squares","Two circles and one rectangle","One rectangle and four triangles"],answer:"Three rectangles and two triangles",explain:"A triangular prism has three rectangular side faces and two triangular ends."},
+  {prompt:"How many faces does a cube have?",options:["6","8","10","12"],answer:"6",explain:"A cube has six square faces."},
+  {prompt:"Which solid has two circular flat faces and one curved surface?",options:["Cylinder","Cube","Triangular prism","Square pyramid"],answer:"Cylinder",explain:"A cylinder has two circular ends and one curved surface."},
+  {prompt:"How many vertices does a triangular prism have?",options:["6","5","8","9"],answer:"6",explain:"Each triangular end has three vertices, giving six altogether."}
+ ],
+ waterquality:[
+  {prompt:"A water sample looks clear. What can you safely conclude from appearance alone?",options:["Appearance alone cannot prove that the water is safe to drink","It must be free from microorganisms","It contains no dissolved substances","It is automatically suitable for every use"],answer:"Appearance alone cannot prove that the water is safe to drink",explain:"Some contaminants cannot be seen. Water safety needs appropriate treatment or testing."},
+  {prompt:"After heavy rain, a stream becomes cloudy and brown. What is a likely explanation?",options:["Soil and sediment have entered the water","The water has turned into air","All minerals have disappeared","The stream has become a solid"],answer:"Soil and sediment have entered the water",explain:"Runoff can carry soil particles into streams and increase turbidity."},
+  {prompt:"A sample has a pH of 7. What does this value usually indicate?",options:["It is neutral","It is strongly acidic","It is strongly alkaline","It has no water"],answer:"It is neutral",explain:"A pH near 7 is neutral at ordinary reference conditions."},
+  {prompt:"A container of stored water develops an unusual smell. What is the best next step?",options:["Do not taste it; tell a responsible adult and use an approved safe-water source","Drink it to identify the smell","Mix it with another sample","Ignore the change"],answer:"Do not taste it; tell a responsible adult and use an approved safe-water source",explain:"An unusual smell can be a warning sign. Do not taste uncertain water; ask a responsible adult and follow local water-safety guidance."},
+  {prompt:"Which observation is useful when comparing water samples in a classroom data table?",options:["Record the same measured feature for each sample using the same method","Change the measuring method for every sample","Guess the result without recording it","Taste each sample"],answer:"Record the same measured feature for each sample using the same method",explain:"Fair comparisons use consistent observations and a clear record. Never taste unknown samples."}
+ ]
+});
+
+function novaDec02Read(id){
+ const el=document.getElementById(id);
+ if(!el||String(el.value).trim()==="")return null;
+ const value=Number(el.value);
+ return Number.isFinite(value)?value:null;
+}
+function novaDec02Format(value){
+ return Number(value.toFixed(3)).toLocaleString("en-US",{maximumFractionDigits:3});
+}
+function calculateNovaDec02Discount(){
+ const price=novaDec02Read("novaDec02Price"),discount=novaDec02Read("novaDec02Discount"),tax=novaDec02Read("novaDec02Tax"),out=document.getElementById("novaDec02DiscountOut");
+ if(price===null||discount===null||tax===null||price<=0||discount<0||discount>100||tax<0||tax>100){out.textContent="Enter a price above zero and percentages from 0 to 100.";return}
+ const savings=price*discount/100,after=price-savings,taxAmount=after*tax/100,total=after+taxAmount;
+ out.textContent="Discount saved: Rs. "+novaDec02Format(savings)+". Price after discount: Rs. "+novaDec02Format(after)+". Tax: Rs. "+novaDec02Format(taxAmount)+". Final price: Rs. "+novaDec02Format(total)+".";
+}
+function calculateNovaDec02Cylinder(){
+ const r=novaDec02Read("novaDec02CylinderRadius"),h=novaDec02Read("novaDec02CylinderHeight"),unit=document.getElementById("novaDec02CylinderUnit").value,out=document.getElementById("novaDec02CylinderOut");
+ if(r===null||h===null||r<=0||h<=0){out.textContent="Enter a radius and height greater than zero.";return}
+ const volume=Math.PI*r*r*h,curved=2*Math.PI*r*h,total=2*Math.PI*r*(r+h);
+ if(![volume,curved,total].every(Number.isFinite)){out.textContent="These measurements are outside the supported calculation range.";return}
+ out.textContent="Volume = "+novaDec02Format(volume)+" "+unit+"³. Curved surface area = "+novaDec02Format(curved)+" "+unit+"². Total surface area = "+novaDec02Format(total)+" "+unit+"².";
+}
+function calculateNovaDec02Sector(){
+ const r=novaDec02Read("novaDec02SectorRadius"),angle=novaDec02Read("novaDec02SectorAngle"),unit=document.getElementById("novaDec02SectorUnit").value,out=document.getElementById("novaDec02SectorOut");
+ if(r===null||angle===null||r<=0||angle<=0||angle>360){out.textContent="Enter a radius above zero and an angle greater than zero up to 360 degrees.";return}
+ const arc=2*Math.PI*r*angle/360,area=Math.PI*r*r*angle/360;
+ if(!Number.isFinite(arc)||!Number.isFinite(area)){out.textContent="These values are outside the supported calculation range.";return}
+ out.textContent="Arc length = "+novaDec02Format(arc)+" "+unit+". Sector area = "+novaDec02Format(area)+" "+unit+"².";
+}
+function calculateNovaDec02Coordinate(){
+ const x1=novaDec02Read("novaDec02X1"),y1=novaDec02Read("novaDec02Y1"),x2=novaDec02Read("novaDec02X2"),y2=novaDec02Read("novaDec02Y2"),out=document.getElementById("novaDec02CoordinateOut");
+ if([x1,y1,x2,y2].some(v=>v===null)){out.textContent="Enter all four coordinate values.";return}
+ const mx=(x1+x2)/2,my=(y1+y2)/2,distance=Math.hypot(x2-x1,y2-y1);
+ if(![mx,my,distance].every(Number.isFinite)){out.textContent="These coordinates are outside the supported calculation range.";return}
+ out.textContent="Midpoint = ("+novaDec02Format(mx)+", "+novaDec02Format(my)+"). Distance = "+novaDec02Format(distance)+" units.";
+}
+function calculateNovaDec02Mad(){
+ const raw=document.getElementById("novaDec02MadValues").value.trim(),out=document.getElementById("novaDec02MadOut");
+ if(!raw){out.textContent="Enter at least two values separated by commas.";return}
+ const parts=raw.split(",").map(x=>x.trim()),values=parts.map(Number);
+ if(values.length<2||values.length>200||parts.some(x=>x==="")||values.some(x=>!Number.isFinite(x))){out.textContent="Enter 2–200 valid numbers separated by commas.";return}
+ const sorted=values.slice().sort((a,b)=>a-b),middle=Math.floor(sorted.length/2),median=sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2;
+ const deviations=values.map(x=>Math.abs(x-median)),mad=deviations.reduce((a,b)=>a+b,0)/deviations.length;
+ if(!Number.isFinite(mad)){out.textContent="These values are outside the supported calculation range.";return}
+ out.textContent="Median = "+novaDec02Format(median)+". Absolute deviations = "+deviations.map(novaDec02Format).join(", ")+". Mean absolute deviation from the median = "+novaDec02Format(mad)+".";
+}
+
 </script>
 
 </body>
