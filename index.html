@@ -3415,5 +3415,78 @@ window.novaD10Calc=id=>{const t=pack.tools.find(x=>x.id===id);if(!t)return;try{c
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build,{once:true});else build();
 })();
 
+
+<!-- Novalearnix Dec 11 additions -->
+<style>
+#novaDec11Games,#novaDec11Tools{margin:22px 0;padding:18px;border:1px solid var(--line,#dce3ef);border-radius:20px;background:var(--card,#fff);color:var(--text,inherit)}
+.n11-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.n11-card{border:1px solid var(--line,#dce3ef);border-radius:15px;padding:15px;min-width:0;background:var(--card,#fff)}
+.n11-card button{margin:5px 4px 0 0}.n11-status{padding:9px;border-radius:9px;background:var(--soft,#f1f5ff);margin:9px 0;min-height:36px}
+.n11-card input{max-width:100%;width:100%;padding:9px;border:1px solid var(--line,#ccd5e3);border-radius:8px;margin:5px 0 9px}
+</style>
+<script>
+(()=>{
+"use strict";
+const games=[
+{id:"weather",title:"Weather Pattern Detective",desc:"Read simple weather clues and choose the best explanation.",qs:[
+["Dark clouds gather and the air feels humid. What is a sensible prediction?",["Rain may fall","Snow must fall","The Sun disappears forever"],0,"Clouds and humidity can indicate rain."],
+["Which instrument measures air temperature?",["Thermometer","Compass","Ruler"],0,"A thermometer measures temperature."],
+["A rain gauge is used to measure what?",["Rainfall","Wind direction","Cloud height"],0,"A rain gauge collects and measures rainfall."],
+["Which action helps during a thunderstorm?",["Stay indoors away from windows","Stand under a lone tree","Swim in a lake"],0,"A safe indoor place is preferable during lightning."],
+["Two days have equal rainfall but different temperatures. Which statement is correct?",["Rainfall and temperature are different measurements","They must have identical weather","Temperature measures rainfall"],0,"Different instruments measure different weather elements."]]},
+{id:"fraction",title:"Fraction Kitchen Challenge",desc:"Use fractions to solve everyday sharing puzzles.",qs:[
+["A pizza is cut into 8 equal slices. You eat 3. What fraction remains?",["5/8","3/8","3/5"],0,"Eight minus three slices leaves five."],
+["Which fraction is equal to 1/2?",["4/8","2/3","3/8"],0,"Four eighths simplifies to one half."],
+["Which is larger?",["3/4","2/3","They are equal"],0,"3/4 is 9/12; 2/3 is 8/12."],
+["A jug is 1/4 full. Another equal jug is 2/4 full. Together, how many jug-units?",["3/4","2/8","1/2"],0,"Add the numerators with equal denominators."],
+["A recipe needs 2/3 cup per batch. How much for two batches?",["4/3 cups","2/3 cup","1/3 cup"],0,"Double two thirds to get four thirds."]]},
+{id:"map",title:"Map Symbol Mission",desc:"Interpret map keys, scale and simple directions.",qs:[
+["A blue wavy line on a map key most commonly represents what?",["River","Railway","Mountain peak"],0,"Blue wavy lines commonly show rivers."],
+["On a map, 1 cm represents 2 km. What does 3 cm represent?",["6 km","5 km","3 km"],0,"Multiply 3 by 2 kilometres."],
+["You face north and turn right. Which direction do you face?",["East","West","South"],0,"A right turn from north points east."],
+["A map key explains what?",["The meaning of symbols","The age of the paper","The weather tomorrow"],0,"The key or legend explains map symbols."],
+["A library is west of the school. From the library, which way is the school?",["East","North","South"],0,"The reverse direction is east."]]},
+{id:"logic",title:"Sequence Logic Sprint",desc:"Find patterns and explain the next step.",qs:[
+["What comes next: 4, 8, 12, 16, ...?",["20","18","24"],0,"Add four each time."],
+["What comes next: 2, 4, 8, 16, ...?",["32","24","20"],0,"Each number is doubled."],
+["Which shape has exactly three sides?",["Triangle","Pentagon","Hexagon"],0,"A triangle has three sides."],
+["A pattern repeats red, blue, green. What is the 5th colour?",["Blue","Red","Green"],0,"The cycle is red, blue, green, red, blue."],
+["If every Zim is a Lom, and Nia is a Zim, what follows?",["Nia is a Lom","Every Lom is Nia","No Zim is a Lom"],0,"The first statement applies to every Zim."]]},
+{id:"lab",title:"Materials Lab Quiz",desc:"Identify everyday material properties and sensible uses.",qs:[
+["Which material is usually a good electrical conductor?",["Copper","Rubber","Dry wood"],0,"Copper conducts electricity well."],
+["Why is rubber used around many electrical wires?",["It is an electrical insulator","It is magnetic","It dissolves in water"],0,"Rubber helps reduce electric shock risk."],
+["Which property makes glass useful for windows?",["Transparency","Stretchiness","Magnetism"],0,"Glass lets light pass through."],
+["Which method separates sand from water?",["Filtration","Magnetism","Evaporation of sand"],0,"A filter traps sand while water passes."],
+["Which change is usually reversible?",["Ice melting","Paper burning","Iron rusting"],0,"Water can be frozen again after melting."]]}
+];
+const tools=[
+{id:"scale",title:"Map Scale Calculator",desc:"Convert map distance into real distance.",fields:[["map","Map distance (cm)"],["scale","Real distance per cm (km)"]],calc:v=>v.map*v.scale,unit:"km",valid:v=>v.map>=0&&v.scale>0},
+{id:"fraction",title:"Fraction Simplifier",desc:"Reduce a fraction to its simplest form.",fields:[["num","Numerator"],["den","Denominator"]],calc:v=>{let a=Math.abs(v.num),b=Math.abs(v.den);while(b){let t=b;b=a%b;a=t}return [v.num/a,v.den/a].join("/")},unit:"",valid:v=>Number.isInteger(v.num)&&Number.isInteger(v.den)&&v.den!==0},
+{id:"average",title:"Average Calculator",desc:"Find the mean of a comma-separated list.",fields:[["values","Numbers (comma separated)"]],calc:v=>{let a=v.values.split(",").map(Number);if(!a.length||a.some(n=>!Number.isFinite(n)))throw Error("Enter numbers separated by commas.");return a.reduce((x,y)=>x+y,0)/a.length},unit:"",valid:()=>true},
+{id:"temperature",title:"Temperature Converter",desc:"Convert Celsius to Fahrenheit.",fields:[["c","Temperature (°C)"]],calc:v=>v.c*9/5+32,unit:"°F",valid:()=>true},
+{id:"perimeter",title:"Rectangle Perimeter Lab",desc:"Calculate the distance around a rectangle.",fields:[["length","Length"],["width","Width"]],calc:v=>2*(v.length+v.width),unit:"units",valid:v=>v.length>=0&&v.width>=0}
+];
+function el(tag,attrs={},html=""){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));n.innerHTML=html;return n}
+function build(){
+ const ev=document.getElementById("entertainmentView"),tv=document.getElementById("learningToolsView");
+ if(ev&&!document.getElementById("novaDec11Games")){
+  const section=el("section",{id:"novaDec11Games"},'<h2>🧩 Fresh Brain Games</h2><p>Five new short challenges. Choose an answer, read the feedback, and finish all five questions.</p><div class="n11-grid" id="n11games"></div>');
+  ev.appendChild(section);const grid=section.querySelector("#n11games");
+  games.forEach(g=>{const card=el("article",{class:"n11-card"},'<h3>'+g.title+'</h3><p>'+g.desc+'</p><div id="n11game-'+g.id+'"></div>');grid.appendChild(card);start(g.id)});
+ }
+ if(tv&&!document.getElementById("novaDec11Tools")){
+  const section=el("section",{id:"novaDec11Tools"},'<h2>🧰 Fresh Learning Labs</h2><p>Enter values to explore practical mathematics.</p><div class="n11-grid" id="n11tools"></div>');
+  tv.appendChild(section);const grid=section.querySelector("#n11tools");
+  tools.forEach(t=>{const card=el("article",{class:"n11-card"},'<h3>'+t.title+'</h3><p>'+t.desc+'</p>'+t.fields.map(f=>'<label>'+f[1]+'<input id="n11-'+t.id+'-'+f[0]+'" '+(f[0]==="values"?'type="text"':'type="number" step="any"')+'></label>').join("")+'<button type="button" id="n11btn-'+t.id+'">Calculate</button><div class="n11-status" id="n11out-'+t.id+'" aria-live="polite">Your result will appear here.</div>');grid.appendChild(card);card.querySelector("button").addEventListener("click",()=>calculate(t))});
+ }
+}
+const state={};
+function start(id){state[id]={i:0,score:0,locked:false};render(id)}
+function render(id){const g=games.find(x=>x.id===id),s=state[id],root=document.getElementById("n11game-"+id);if(s.i>=g.qs.length){root.innerHTML='<div class="n11-status" role="status">Completed! Score: '+s.score+'/'+g.qs.length+'.</div><button type="button" id="n11restart-'+id+'">Play again</button>';root.querySelector("button").addEventListener("click",()=>start(id));return}const q=g.qs[s.i];root.innerHTML='<p>Question '+(s.i+1)+' of '+g.qs.length+' · Score '+s.score+'</p><strong>'+q[0]+'</strong><div>'+q[1].map((v,i)=>'<button type="button" data-choice="'+i+'">'+v+'</button>').join("")+'</div><div class="n11-status" aria-live="polite">Choose an answer.</div><button type="button" disabled>Next question</button>';root.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(s.locked)return;s.locked=true;const ok=Number(b.dataset.choice)===q[2];if(ok)s.score++;root.querySelector(".n11-status").textContent=(ok?"Correct. ":"Not quite. ")+q[3];const next=root.querySelectorAll("button")[root.querySelectorAll("[data-choice]").length];next.disabled=false;next.addEventListener("click",()=>{s.i++;s.locked=false;render(id)},{once:true})}))}
+function calculate(t){const out=document.getElementById("n11out-"+t.id);try{const v={};t.fields.forEach(f=>{const x=document.getElementById("n11-"+t.id+"-"+f[0]).value;if(x.trim()==="")throw Error("Complete every field first.");if(f[0]==="values")v[f[0]]=x;else{v[f[0]]=Number(x);if(!Number.isFinite(v[f[0]]))throw Error("Enter a valid number.")}});if(!t.valid(v))throw Error("Check the entered values.");const result=t.calc(v);out.textContent="Result: "+result+(t.unit?" "+t.unit:"")}catch(e){out.textContent=e.message}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build,{once:true});else build();
+})();
+</script>
+
 </body>
 </html>
