@@ -3488,5 +3488,70 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+
+<!-- Novalearnix Dec 12 interactive additions -->
+<style>
+#novaDec12Games,#novaDec12Tools{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.n12-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:13px}
+.n12-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:15px;background:#fbfcff}
+.n12-card h3{margin:5px 0}.n12-card p{font-size:13px;color:var(--muted)}
+.n12-card button{margin:5px 5px 0 0}.n12-options{display:grid;gap:7px;margin:10px 0}
+.n12-options button{text-align:left;background:#edf2ff;color:#263653;box-shadow:none}
+.n12-options button:disabled{opacity:1}.n12-options .good{background:#ddf6e8;color:#12613b}.n12-options .bad{background:#ffeded;color:#9b3030}
+.n12-status{min-height:38px;padding:9px;border-radius:9px;background:#eef3ff;margin:9px 0;font-size:13px}
+.n12-card label{display:block;font-size:13px;font-weight:700;margin:8px 0}
+.n12-card input{display:block;width:100%;min-width:0;padding:10px;border:1px solid #ccd5e5;border-radius:9px;margin-top:4px}
+@media(max-width:520px){#novaDec12Games,#novaDec12Tools{padding:13px}}
+</style>
+<script>
+(()=>{"use strict";
+const games=[
+{id:"force",title:"Force & Motion Mission",desc:"Explore pushes, pulls, friction and motion.",qs:[
+["A ball slows down on grass. Which force mainly causes this?",["Friction","Magnetism","Buoyancy"],0,"Friction opposes motion between surfaces."],
+["A book rests on a table. Which force supports it?",["The table's upward support force","Wind","Sound"],0,"The table exerts an upward support force."],
+["What can an unbalanced force change?",["An object's motion","Its colour only","Its material identity"],0,"A net force can change speed or direction."],
+["Which surface usually creates more friction for a sliding block?",["Rough sandpaper","Smooth ice","Polished glass"],0,"Rough surfaces usually produce greater friction."],
+["A cyclist turns around a bend at steady speed. Is direction changing?",["Yes","No, speed is steady","Only the colour changes"],0,"Velocity includes direction, so turning changes velocity."]]},
+{id:"heritage",title:"Heritage Timeline Quest",desc:"Evaluate historical evidence and chronological order.",qs:[
+["Which is useful evidence for studying an ancient settlement?",["Archaeological remains","A modern advertisement","A fictional story"],0,"Artifacts and structures provide material evidence."],
+["What should a timeline show?",["Chronological order","Alphabetical order","Length of event names"],0,"Timelines arrange events by date."],
+["Why compare more than one historical source?",["To check evidence and viewpoints","To make accounts identical","To avoid dates"],0,"Comparing sources helps evaluate reliability."],
+["Which is a primary source?",["A diary written by a witness","A recent textbook summary","A modern fictional film"],0,"A witness diary is created by someone present."],
+["An object is dated to approximately 500 years ago. How should this be reported?",["As an estimate","As an exact day","As proof of its owner"],0,"Approximate evidence should be described as an estimate."]]},
+{id:"poetry",title:"Poetry Rhythm Detective",desc:"Recognise rhythm, sound devices and imagery.",qs:[
+["Which pair of words rhymes?",["light / bright","stone / sun","tree / train"],0,"The ending sounds in light and bright match."],
+["Repeated initial consonant sounds are called what?",["Alliteration","Simile","Hyperbole"],0,"Alliteration repeats initial consonant sounds."],
+["'The wind whispered' gives wind a human action. Which device?",["Personification","Rhyme","Onomatopoeia"],0,"Personification gives human qualities to non-human things."],
+["Which phrase contains a simile?",["As quiet as a mouse","The angry storm shouted","Silver moonlight"],0,"A simile compares using words such as as or like."],
+["Why might a poet repeat a line?",["To create emphasis or a pattern","To remove all meaning","To turn the poem into prose"],0,"Repetition can strengthen an idea or rhythm."]]},
+{id:"climate",title:"Climate Adaptation Choices",desc:"Choose practical community responses to changing conditions.",qs:[
+["A town has frequent heavy rain. Which action can reduce surface flooding?",["Keep drains clear and protect wetlands","Block drainage channels","Cover all soil with concrete"],0,"Clear drains and wetlands help manage runoff."],
+["Which crop choice can help where the rainy season is shorter?",["A locally suitable drought-tolerant variety","A crop needing constant flooding","A plant unsuited to the soil"],0,"Crop choice should match local water conditions."],
+["Why are trees useful in towns during hot weather?",["They provide shade and can cool surroundings","They increase pavement temperature","They stop all rainfall"],0,"Shade and evapotranspiration can reduce heat."],
+["A family receives an official flood warning. What is sensible?",["Follow local safety guidance","Walk through floodwater","Ignore the warning"],0,"Follow trusted local emergency instructions."],
+["Which information helps a community plan for drought?",["Rainfall records and water use","Building colours","Number of street signs"],0,"Rainfall and water-use data support planning."]]},
+{id:"geometry",title:"Geometry Transformation Lab",desc:"Explore turns, reflections and translations.",qs:[
+["A shape slides without turning or flipping. Which transformation?",["Translation","Reflection","Rotation"],0,"A translation moves every point the same distance and direction."],
+["A shape is flipped across a line. Which transformation?",["Reflection","Translation","Dilation only"],0,"A reflection creates a mirror image across a line."],
+["A quarter-turn clockwise is how many degrees?",["90°","180°","360°"],0,"A quarter of a full turn is 90 degrees."],
+["Which property is preserved by a rotation?",["Side lengths and angles","Position on the page","Colour only"],0,"Rigid transformations preserve lengths and angles."],
+["Point (2, 3) moves 4 right and 1 down. New position?",["(6, 2)","(−2, 4)","(3, 7)"],0,"Add 4 to x and subtract 1 from y."]]}
+];
+const tools=[
+{id:"density",title:"Density Lab",desc:"Calculate density from mass and volume.",fields:[["mass","Mass (g)"],["volume","Volume (cm³)"]],run:v=>({a:(v.mass/v.volume).toFixed(4)+" g/cm³",b:"Density = mass ÷ volume."}),valid:v=>v.mass>=0&&v.volume>0},
+{id:"elapsed",title:"Elapsed Time Calculator",desc:"Find the time between two clock readings on the same day.",fields:[["start","Start time (HH:MM)","text"],["end","End time (HH:MM)","text"]],run:v=>{const p=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s);if(!m||+m[1]>23||+m[2]>59)throw Error("Use a valid 24-hour time, such as 08:30.");return +m[1]*60+(+m[2])};const d=p(v.end)-p(v.start);if(d<0)throw Error("End time must be later on the same day.");return {a:Math.floor(d/60)+" h "+d%60+" min",b:"Elapsed time is the difference between the clock readings."}},valid:()=>true},
+{id:"diagonal",title:"Polygon Diagonal Explorer",desc:"Count diagonals in a polygon.",fields:[["sides","Number of sides"]],run:v=>({a:(v.sides*(v.sides-3)/2)+" diagonals",b:"Formula: n(n − 3) ÷ 2."}),valid:v=>Number.isInteger(v.sides)&&v.sides>=3&&v.sides<=10000},
+{id:"sigfig",title:"Significant Figures Rounding Lab",desc:"Round a number to a chosen number of significant figures.",fields:[["number","Number"],["figures","Significant figures"]],run:v=>({a:Number(v.number.toPrecision(v.figures)).toString(),b:"Trailing zeros may be needed to show the intended precision."}),valid:v=>Number.isFinite(v.number)&&Number.isInteger(v.figures)&&v.figures>=1&&v.figures<=15},
+{id:"range",title:"Data Range Explorer",desc:"Find the minimum, maximum and range of a data set.",fields:[["values","Numbers separated by commas","text"]],run:v=>{const a=v.values.split(",").map(x=>Number(x.trim()));if(a.length<2||a.some(x=>!Number.isFinite(x)))throw Error("Enter at least two valid numbers separated by commas.");const lo=Math.min(...a),hi=Math.max(...a);return {a:"Minimum "+lo+" · Maximum "+hi+" · Range "+(hi-lo),b:"Range = maximum − minimum."}},valid:()=>true}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function play(g,root){let i=0,score=0,locked=false;const draw=()=>{if(i>=g.qs.length){root.innerHTML='<div class="n12-status" role="status">Completed: '+score+'/'+g.qs.length+'.</div><button type="button">Play again</button>';root.querySelector("button").addEventListener("click",()=>play(g,root));return}const q=g.qs[i];root.innerHTML='<div class="n12-status">Question '+(i+1)+' of '+g.qs.length+' · Score '+score+'</div><strong>'+esc(q[0])+'</strong><div class="n12-options">'+q[1].map((a,n)=>'<button type="button" data-n="'+n+'">'+esc(a)+'</button>').join("")+'</div><div class="n12-status" aria-live="polite">Choose an answer.</div><button type="button" class="next" disabled>Next</button> <button type="button" class="restart secondary">Restart</button>';const opts=root.querySelectorAll("[data-n]"),status=root.querySelectorAll(".n12-status")[1],next=root.querySelector(".next");opts.forEach(b=>b.addEventListener("click",()=>{if(locked)return;locked=true;const n=+b.dataset.n,ok=n===q[2];if(ok)score++;opts.forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add("good");else if(j===n)x.classList.add("bad")});status.textContent=(ok?"Correct. ":"Not quite. ")+q[3];next.disabled=false}));next.addEventListener("click",()=>{i++;locked=false;draw()});root.querySelector(".restart").addEventListener("click",()=>play(g,root))};draw()}
+function build(){const ev=document.getElementById("entertainmentView"),lv=document.getElementById("learningToolsView");
+if(ev&&!document.getElementById("novaDec12Games")){const sec=document.createElement("section");sec.id="novaDec12Games";sec.innerHTML='<h2>🎮 Five Fresh Brain Missions</h2><p class="notice">Five-question challenges with explanations, scoring and restart controls.</p><div class="n12-grid" id="n12-games"></div>';ev.appendChild(sec);const grid=sec.querySelector("#n12-games");games.forEach(g=>{const c=document.createElement("article");c.className="n12-card";c.innerHTML='<h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><div></div>';grid.appendChild(c);play(g,c.querySelector("div"))})}
+if(lv&&!document.getElementById("novaDec12Tools")){const sec=document.createElement("section");sec.id="novaDec12Tools";sec.innerHTML='<h2>🧰 Five New Learning Labs</h2><p class="notice">All calculations run locally in your browser.</p><div class="n12-grid" id="n12-tools"></div>';lv.appendChild(sec);const grid=sec.querySelector("#n12-tools");tools.forEach(t=>{const c=document.createElement("article");c.className="n12-card";c.innerHTML='<h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p>'+t.fields.map(f=>'<label>'+esc(f[1])+'<input id="n12-'+t.id+'-'+f[0]+'" '+(f[2]==="text"?'type="text"':'type="number" step="any"')+'></label>').join("")+'<button type="button" class="calc">Calculate</button><div class="n12-status" role="status" aria-live="polite">Your result will appear here.</div>';grid.appendChild(c);c.querySelector(".calc").addEventListener("click",()=>{const out=c.querySelector('[role="status"]');try{const v={};t.fields.forEach(f=>{const x=c.querySelector("#n12-"+t.id+"-"+f[0]).value;if(!x.trim())throw Error("Complete every field first.");v[f[0]]=f[2]==="text"?x:Number(x);if(f[2]!=="text"&&!Number.isFinite(v[f[0]]))throw Error("Enter a valid number.")});if(!t.valid(v))throw Error("Check the entered values.");const r=t.run(v);out.textContent=r.a+" "+r.b}catch(e){out.textContent=e.message}})})}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build,{once:true});else build();
+})();
+</script>
+
 </body>
 </html>
