@@ -3553,5 +3553,69 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+
+<!-- Novalearnix Dec 13 interactive games and learning tools -->
+<style>
+#novaDec13Games,#novaDec13Tools{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.n13-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:13px}
+.n13-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:15px;background:#fbfcff}
+.n13-card h3{margin:5px 0}.n13-card p{font-size:13px;color:var(--muted)}
+.n13-card button{margin:5px 5px 0 0}.n13-options{display:grid;gap:7px;margin:10px 0}
+.n13-options button{text-align:left;background:#edf2ff;color:#263653;box-shadow:none}
+.n13-options button:disabled{opacity:1}.n13-options .good{background:#ddf6e8;color:#12613b}.n13-options .bad{background:#ffeded;color:#9b3030}
+.n13-status{min-height:38px;padding:9px;border-radius:9px;background:#eef3ff;margin:9px 0;font-size:13px}
+.n13-card label{display:block;font-size:13px;font-weight:700;margin:8px 0}
+.n13-card input{display:block;width:100%;min-width:0;padding:10px;border:1px solid #ccd5e5;border-radius:9px;margin-top:4px}
+@media(max-width:520px){#novaDec13Games,#novaDec13Tools{padding:13px}}
+</style>
+<script>
+(()=>{"use strict";
+const games=[
+{id:"lightpath",title:"Light Path Puzzle",desc:"Explore reflection, shadows and transparent materials.",qs:[
+["Which surface is most useful for seeing a clear reflection?",["A smooth mirror","A rough wall","A sheet of cardboard"],0,"A smooth, polished surface reflects light regularly."],
+["A torch shines towards an opaque book. What forms behind it?",["A shadow","A rainbow every time","A second torch"],0,"An opaque object blocks light and can form a shadow."],
+["Which material usually lets most light pass through clearly?",["Clear glass","Thick wood","Metal sheet"],0,"Clear glass is transparent."],
+["What happens to a shadow when an object moves closer to a nearby light source, with the screen fixed?",["It usually becomes larger","It always disappears","It changes into a reflection"],0,"A nearby object blocks a wider spread of light rays."],
+["Which statement about light is correct?",["Light travels in straight lines through a uniform medium","Light needs sound to travel","Light always bends around every object"],0,"In a uniform medium, light travels in straight lines."]]},
+{id:"sentence",title:"Sentence Builder Relay",desc:"Build clear sentences using grammar clues.",qs:[
+["Choose the correctly punctuated sentence.",["The train arrived early.","the train arrived early","The train arrived early"],0,"A sentence begins with a capital letter and ends with punctuation."],
+["Which word is the verb in “Birds build nests”?",["build","Birds","nests"],0,"“Build” tells what the birds do."],
+["Choose the best joining word: “I packed a raincoat ___ the sky looked cloudy.”",["because","but","or"],0,"“Because” gives the reason for packing the raincoat."],
+["Which phrase is an adjective phrase describing the bag?",["the very heavy bag","carried the bag","under the table"],0,"“Very heavy” describes the bag."],
+["Choose the sentence with a clear subject and predicate.",["The little dog chased a leaf.","Chased a leaf the little.","A leaf the little dog."],0,"The subject is “The little dog”; the predicate tells what it did."]]},
+{id:"shadowclock",title:"Shadow Clock Challenge",desc:"Use shadow clues to reason about the Sun's apparent movement.",qs:[
+["A vertical stick casts a long shadow early in the morning. What is generally true?",["The Sun appears low in the sky","The Sun is directly overhead","There is no sunlight"],0,"A low Sun angle produces a longer shadow."],
+["As the Sun appears higher towards midday, a stick's shadow usually becomes…",["shorter","longer without limit","unrelated to the Sun"],0,"The shadow is generally shortest near local solar noon."],
+["A shadow points roughly opposite the direction of the light source. If sunlight comes from the east, the shadow points generally…",["west","east","north"],0,"The shadow forms on the side away from the light."],
+["Why should a simple sundial be checked against local time carefully?",["Clock time and apparent solar time are not always identical","A sundial measures rainfall","The stick changes length each hour"],0,"Time zones and the equation of time cause differences."],
+["What should stay fixed for a fair shadow-length comparison?",["The same upright object and measuring surface","The object's height and position changing each time","The measuring scale"],0,"A fair comparison keeps the setup consistent."]]},
+{id:"foodsafe",title:"Food Storage Safety Sort",desc:"Choose sensible storage practices for everyday foods.",qs:[
+["Where should fresh milk generally be kept?",["In a refrigerator","In direct sunlight","Beside a warm stove"],0,"Milk is perishable and should be kept chilled."],
+["Why should raw meat be stored below ready-to-eat food in a fridge?",["To reduce drips contaminating other food","To make it freeze faster every time","To improve its colour"],0,"Keeping raw meat below helps prevent cross-contamination."],
+["Which is a sensible way to store dry rice?",["In a clean, dry, covered container","In an open wet bowl","On the floor beside a drain"],0,"Dry, sealed storage helps protect food from moisture and pests."],
+["What should you do before preparing food?",["Wash hands with soap and clean water","Wipe hands on clothing","Touch food after handling rubbish"],0,"Handwashing helps reduce the spread of germs."],
+["A food package is swollen and leaking. What is the safest choice?",["Do not taste it; tell a responsible adult and discard it safely","Taste a little to check","Serve it after warming"],0,"Damaged or suspicious packaging can indicate unsafe food."]]},
+{id:"renewable",title:"Renewable Energy Planner",desc:"Match energy sources to suitable local conditions.",qs:[
+["Which location is especially suitable for generating wind energy?",["A consistently windy open area","A sealed underground room","A place with no moving air"],0,"Wind turbines need a reliable wind resource."],
+["Solar panels convert sunlight mainly into…",["electrical energy","sound energy","soil"],0,"Photovoltaic panels convert light into electrical energy."],
+["Which source uses moving water to turn turbines?",["Hydropower","Geothermal heat only","Biomass cooking"],0,"Flowing or falling water can drive a turbine."],
+["Why might a solar-powered home need energy storage?",["To use stored electricity when sunlight is unavailable","To create sunlight at night","To stop the panels receiving light"],0,"Batteries can store energy for later use."],
+["Which is a good first step before choosing a renewable system for a school?",["Study local resources and electricity needs","Choose the largest machine without checking","Ignore maintenance and cost"],0,"Good planning matches technology to local conditions and needs."]]}
+];
+const tools=[
+{id:"fuel",title:"Fuel Efficiency Calculator",desc:"Calculate distance travelled per litre of fuel.",fields:[["distance","Distance travelled (km)"],["fuel","Fuel used (L)"]],run:v=>({a:(v.distance/v.fuel).toFixed(2)+" km/L",b:"Efficiency = distance ÷ fuel used."}),valid:v=>v.distance>=0&&v.fuel>0},
+{id:"weighted",title:"Weighted Mean Calculator",desc:"Find the mean when values have different weights.",fields:[["values","Values separated by commas","text"],["weights","Matching weights separated by commas","text"]],run:v=>{const a=v.values.split(",").map(x=>Number(x.trim())),w=v.weights.split(",").map(x=>Number(x.trim()));if(a.length<1||a.length!==w.length||a.some(x=>!Number.isFinite(x))||w.some(x=>!Number.isFinite(x)||x<0)||w.reduce((x,y)=>x+y,0)===0)throw Error("Enter matching valid values and non-negative weights with a positive total.");return {a:(a.reduce((s,x,i)=>s+x*w[i],0)/w.reduce((x,y)=>x+y,0)).toFixed(4),b:"Weighted mean = sum(value × weight) ÷ sum(weights)."}},valid:()=>true},
+{id:"trapezoid",title:"Trapezoid Area Calculator",desc:"Calculate area using the two parallel sides and height.",fields:[["a","First parallel side"],["b","Second parallel side"],["height","Perpendicular height"]],run:v=>({a:(((v.a+v.b)/2)*v.height).toFixed(3)+" square units",b:"Area = ½ × (a + b) × height."}),valid:v=>v.a>=0&&v.b>=0&&v.height>=0},
+{id:"ratioshare",title:"Ratio Share Calculator",desc:"Split a total into two parts using a ratio.",fields:[["total","Total amount"],["first","First ratio part"],["second","Second ratio part"]],run:v=>{const sum=v.first+v.second;return {a:"First share: "+(v.total*v.first/sum).toFixed(2)+" · Second share: "+(v.total*v.second/sum).toFixed(2),b:"Divide the total in proportion to the two ratio parts."}},valid:v=>v.total>=0&&v.first>=0&&v.second>=0&&v.first+v.second>0},
+{id:"unitprice",title:"Unit Price Comparator",desc:"Compare the cost per item or measurement for two packs.",fields:[["priceA","Pack A price"],["quantityA","Pack A quantity"],["priceB","Pack B price"],["quantityB","Pack B quantity"]],run:v=>{const a=v.priceA/v.quantityA,b=v.priceB/v.quantityB;return {a:"Pack A: "+a.toFixed(3)+" per unit · Pack B: "+b.toFixed(3)+" per unit · "+(a<b?"Pack A":"Pack B")+" has the lower unit price.",b:"Compare unit prices, and also consider quality, waste and whether you need the quantity."}},valid:v=>v.priceA>=0&&v.priceB>=0&&v.quantityA>0&&v.quantityB>0}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+function play(g,root){let i=0,score=0,locked=false;const draw=()=>{if(i>=g.qs.length){root.innerHTML='<div class="n13-status" role="status">Completed: '+score+'/'+g.qs.length+'.</div><button type="button" class="again">Play again</button>';root.querySelector(".again").addEventListener("click",()=>play(g,root));return}const q=g.qs[i];root.innerHTML='<div class="n13-status">Question '+(i+1)+' of '+g.qs.length+' · Score '+score+'</div><strong>'+esc(q[0])+'</strong><div class="n13-options">'+q[1].map((a,n)=>'<button type="button" data-choice="'+n+'">'+esc(a)+'</button>').join("")+'</div><div class="n13-status" aria-live="polite">Choose an answer.</div><button type="button" class="next" disabled>Next</button> <button type="button" class="restart secondary">Restart</button>';const opts=root.querySelectorAll("[data-choice]"),status=root.querySelectorAll(".n13-status")[1],next=root.querySelector(".next");opts.forEach(b=>b.addEventListener("click",()=>{if(locked)return;locked=true;const n=Number(b.dataset.choice),ok=n===q[2];if(ok)score++;opts.forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add("good");else if(j===n)x.classList.add("bad")});status.textContent=(ok?"Correct. ":"Not quite. ")+q[3];next.disabled=false}));next.addEventListener("click",()=>{i++;locked=false;draw()});root.querySelector(".restart").addEventListener("click",()=>play(g,root))};draw()}
+function calculate(t,card){const out=card.querySelector('[role="status"]');try{const v={};t.fields.forEach(f=>{const input=card.querySelector('[data-field="'+f[0]+'"]'),x=input.value;if(!x.trim())throw Error("Complete every field first.");v[f[0]]=f[2]==="text"?x:Number(x);if(f[2]!=="text"&&!Number.isFinite(v[f[0]]))throw Error("Enter a valid number.")});if(!t.valid(v))throw Error("Check the entered values.");const result=t.run(v);out.textContent=result.a+" "+result.b}catch(e){out.textContent=e.message}}
+function build(){const ev=document.getElementById("entertainmentView"),lv=document.getElementById("learningToolsView");if(ev&&!document.getElementById("novaDec13Games")){const sec=document.createElement("section");sec.id="novaDec13Games";sec.innerHTML='<h2>🎮 Five New Discovery Games</h2><p class="notice">Play each five-question challenge, read the explanations and try again.</p><div class="n13-grid"></div>';ev.appendChild(sec);const grid=sec.querySelector(".n13-grid");games.forEach(g=>{const card=document.createElement("article");card.className="n13-card";card.innerHTML='<h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p><div></div>';grid.appendChild(card);play(g,card.querySelector("div"))})}if(lv&&!document.getElementById("novaDec13Tools")){const sec=document.createElement("section");sec.id="novaDec13Tools";sec.innerHTML='<h2>🧰 Five Practical Learning Tools</h2><p class="notice">Enter values to calculate results in your browser.</p><div class="n13-grid"></div>';lv.appendChild(sec);const grid=sec.querySelector(".n13-grid");tools.forEach(t=>{const card=document.createElement("article");card.className="n13-card";card.innerHTML='<h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p>'+t.fields.map(f=>'<label>'+esc(f[1])+'<input data-field="'+f[0]+'" '+(f[2]==="text"?'type="text"':'type="number" step="any"')+'></label>').join("")+'<button type="button" class="calculate">Calculate</button><div class="n13-status" role="status" aria-live="polite">Your result will appear here.</div>';grid.appendChild(card);card.querySelector(".calculate").addEventListener("click",()=>calculate(t,card))})}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build,{once:true});else build();
+})();
+</script>
+
 </body>
 </html>
