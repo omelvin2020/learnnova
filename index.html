@@ -1555,8 +1555,8 @@ function makePrimarySubjects(g){
  };
  return rows.flatMap(x=>{
   const common={icon:x[2],newPaperStart:0},out=[];
-  if(x[4]==="Sinhala"||x[4]==="Both")out.push({name:x[0],displayName:x[1],description:x[3],medium:"Sinhala",...common,data:primaryRows(g,x[0])});
-  if(x[4]==="English"||x[4]==="Both")out.push({name:x[0]+" (English Medium)",displayName:x[0],description:x[3],medium:"English",...common,data:makeEnglish(x[0])});
+  if(x[4]==="Sinhala"||x[4]==="Both")out.push({name:x[0],displayName:x[1],description:x[3],medium:"Sinhala",...common,data:g===1?[]:primaryRows(g,x[0])});
+  if(x[4]==="English"||x[4]==="Both")out.push({name:x[0]+" (English Medium)",displayName:x[0],description:x[3],medium:"English",...common,data:g===1?[]:makeEnglish(x[0])});
   return out;
  });
 }
